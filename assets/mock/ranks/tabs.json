@@ -1,0 +1,22 @@
+[
+  {
+    "tab_id": "recommend",
+    "name": "推荐榜"
+  },
+  {
+    "tab_id": "complete",
+    "name": "完本榜"
+  },
+  {
+    "tab_id": "peak",
+    "name": "巅峰榜"
+  },
+  {
+    "tab_id": "new",
+    "name": "新书榜"
+  },
+  {
+    "tab_id": "comic",
+    "name": "漫剧榜"
+  }
+]

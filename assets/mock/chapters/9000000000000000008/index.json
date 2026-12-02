@@ -1,0 +1,48 @@
+{
+  "book_id": "9000000000000000008",
+  "total_chapters": 6,
+  "chapters": [
+    {
+      "chapter_id": "9108000000000000001",
+      "chapter_index": 0,
+      "title": "第1章 回声",
+      "word_count": 916,
+      "update_time": 1795443088816
+    },
+    {
+      "chapter_id": "9108000000000000002",
+      "chapter_index": 1,
+      "title": "第2章 伏笔",
+      "word_count": 913,
+      "update_time": 1795443148816
+    },
+    {
+      "chapter_id": "9108000000000000003",
+      "chapter_index": 2,
+      "title": "第3章 余温",
+      "word_count": 929,
+      "update_time": 1795443208816
+    },
+    {
+      "chapter_id": "9108000000000000004",
+      "chapter_index": 3,
+      "title": "第4章 边界",
+      "word_count": 960,
+      "update_time": 1795443268816
+    },
+    {
+      "chapter_id": "9108000000000000005",
+      "chapter_index": 4,
+      "title": "第5章 孤灯",
+      "word_count": 975,
+      "update_time": 1795443328816
+    },
+    {
+      "chapter_id": "9108000000000000006",
+      "chapter_index": 5,
+      "title": "第6章 暗河",
+      "word_count": 968,
+      "update_time": 1795443388816
+    }
+  ]
+}

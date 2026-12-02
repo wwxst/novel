@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000007",
+    "name": "纸上江湖",
+    "author": "陆青梧",
+    "abstraction": "他一生只练三招，最后一招写在纸上，没人看得懂。",
+    "category": "武侠·江湖",
+    "tags": [
+      "武侠",
+      "江湖",
+      "纸鸢"
+    ],
+    "serial_count": 6,
+    "is_finish": 1,
+    "word_number": 5966,
+    "score": "9.0",
+    "read_count": 305512,
+    "cover_url": "mock://covers/7.webp",
+    "color_dominate": "#4B3527",
+    "last_chapter_title": "第6章 纸鸢",
+    "last_chapter_update_time": 1795439788816
+  },
+  "category_schema": [
+    {
+      "category_id": 1080,
+      "name": "武侠",
+      "schema": "replica://categorySearch?categoryId=1080&genreType=0"
+    },
+    {
+      "category_id": 1081,
+      "name": "江湖",
+      "schema": "replica://categorySearch?categoryId=1081&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 6,
+    "is_finish": 1
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "steps": [
+    {
+      "name": "open home",
+      "ok": true,
+      "ms": 11066
+    },
+    {
+      "name": "open book detail",
+      "ok": true,
+      "ms": 3572
+    },
+    {
+      "name": "open reader",
+      "ok": true,
+      "ms": 5201
+    },
+    {
+      "name": "search",
+      "ok": true,
+      "ms": 3069
+    },
+    {
+      "name": "rank",
+      "ok": true,
+      "ms": 3306
+    },
+    {
+      "name": "shelf",
+      "ok": true,
+      "ms": 2391
+    },
+    {
+      "name": "mine",
+      "ok": true,
+      "ms": 2389
+    }
+  ],
+  "errors": []
+}

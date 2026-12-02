@@ -1,0 +1,40 @@
+{
+  "book": {
+    "book_id": "9000000000000000003",
+    "name": "青崖行记",
+    "author": "白鹿生",
+    "abstraction": "青崖之上有座空城，城里每一块砖都记得一个名字。",
+    "category": "玄幻·东方",
+    "tags": [
+      "玄幻",
+      "东方",
+      "穿越",
+      "行记"
+    ],
+    "serial_count": 30,
+    "is_finish": 1,
+    "word_number": 28578,
+    "score": "9.7",
+    "read_count": 2210042,
+    "cover_url": "mock://covers/3.webp",
+    "color_dominate": "#2F4A38",
+    "last_chapter_title": "第30章 雾散",
+    "last_chapter_update_time": 1795426828816
+  },
+  "category_schema": [
+    {
+      "category_id": 1040,
+      "name": "玄幻",
+      "schema": "replica://categorySearch?categoryId=1040&genreType=0"
+    },
+    {
+      "category_id": 1041,
+      "name": "东方",
+      "schema": "replica://categorySearch?categoryId=1041&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 30,
+    "is_finish": 1
+  }
+}

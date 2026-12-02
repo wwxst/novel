@@ -1,0 +1,90 @@
+{
+  "book_id": "9000000000000000004",
+  "total_chapters": 12,
+  "chapters": [
+    {
+      "chapter_id": "9104000000000000001",
+      "chapter_index": 0,
+      "title": "第1章 春信",
+      "word_count": 915,
+      "update_time": 1795428688816
+    },
+    {
+      "chapter_id": "9104000000000000002",
+      "chapter_index": 1,
+      "title": "第2章 深巷",
+      "word_count": 932,
+      "update_time": 1795428748816
+    },
+    {
+      "chapter_id": "9104000000000000003",
+      "chapter_index": 2,
+      "title": "第3章 暮色",
+      "word_count": 933,
+      "update_time": 1795428808816
+    },
+    {
+      "chapter_id": "9104000000000000004",
+      "chapter_index": 3,
+      "title": "第4章 晴窗",
+      "word_count": 925,
+      "update_time": 1795428868816
+    },
+    {
+      "chapter_id": "9104000000000000005",
+      "chapter_index": 4,
+      "title": "第5章 逆流",
+      "word_count": 977,
+      "update_time": 1795428928816
+    },
+    {
+      "chapter_id": "9104000000000000006",
+      "chapter_index": 5,
+      "title": "第6章 落子",
+      "word_count": 967,
+      "update_time": 1795428988816
+    },
+    {
+      "chapter_id": "9104000000000000007",
+      "chapter_index": 6,
+      "title": "第7章 空屋",
+      "word_count": 988,
+      "update_time": 1795429048816
+    },
+    {
+      "chapter_id": "9104000000000000008",
+      "chapter_index": 7,
+      "title": "第8章 远山",
+      "word_count": 987,
+      "update_time": 1795429108816
+    },
+    {
+      "chapter_id": "9104000000000000009",
+      "chapter_index": 8,
+      "title": "第9章 窄门",
+      "word_count": 997,
+      "update_time": 1795429168816
+    },
+    {
+      "chapter_id": "9104000000000000010",
+      "chapter_index": 9,
+      "title": "第10章 尘埃",
+      "word_count": 1055,
+      "update_time": 1795429228816
+    },
+    {
+      "chapter_id": "9104000000000000011",
+      "chapter_index": 10,
+      "title": "第11章 烟尘",
+      "word_count": 1023,
+      "update_time": 1795429288816
+    },
+    {
+      "chapter_id": "9104000000000000012",
+      "chapter_index": 11,
+      "title": "第12章 尾声",
+      "word_count": 858,
+      "update_time": 1795429348816
+    }
+  ]
+}

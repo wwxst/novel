@@ -1,0 +1,144 @@
+{
+  "tab_id": "peak",
+  "page_size": 8,
+  "pages": [
+    {
+      "page": 0,
+      "items": [
+        {
+          "rank": 1,
+          "book_id": "9000000000000000001",
+          "heat": "9743万热度",
+          "review_tag": "9人二刷",
+          "score": "9.6",
+          "history_tag": ""
+        },
+        {
+          "rank": 2,
+          "book_id": "9000000000000000002",
+          "heat": "9606万热度",
+          "review_tag": "16人二刷",
+          "score": "9.4",
+          "history_tag": ""
+        },
+        {
+          "rank": 3,
+          "book_id": "9000000000000000003",
+          "heat": "9469万热度",
+          "review_tag": "23人二刷",
+          "score": "9.7",
+          "history_tag": "·历史上榜"
+        },
+        {
+          "rank": 4,
+          "book_id": "9000000000000000004",
+          "heat": "9332万热度",
+          "review_tag": "7人二刷",
+          "score": "9.2",
+          "history_tag": ""
+        },
+        {
+          "rank": 5,
+          "book_id": "9000000000000000005",
+          "heat": "9195万热度",
+          "review_tag": "14人二刷",
+          "score": "9.3",
+          "history_tag": ""
+        },
+        {
+          "rank": 6,
+          "book_id": "9000000000000000006",
+          "heat": "9058万热度",
+          "review_tag": "21人二刷",
+          "score": "9.1",
+          "history_tag": "·历史上榜"
+        },
+        {
+          "rank": 7,
+          "book_id": "9000000000000000007",
+          "heat": "8921万热度",
+          "review_tag": "5人二刷",
+          "score": "9.0",
+          "history_tag": ""
+        },
+        {
+          "rank": 8,
+          "book_id": "9000000000000000008",
+          "heat": "8784万热度",
+          "review_tag": "12人二刷",
+          "score": "9.5",
+          "history_tag": ""
+        }
+      ]
+    },
+    {
+      "page": 1,
+      "items": [
+        {
+          "rank": 9,
+          "book_id": "9000000000000000009",
+          "heat": "8647万热度",
+          "review_tag": "19人二刷",
+          "score": "9.2",
+          "history_tag": "·历史上榜"
+        },
+        {
+          "rank": 10,
+          "book_id": "9000000000000000010",
+          "heat": "8510万热度",
+          "review_tag": "3人二刷",
+          "score": "8.9",
+          "history_tag": ""
+        },
+        {
+          "rank": 11,
+          "book_id": "9000000000000000011",
+          "heat": "8373万热度",
+          "review_tag": "10人二刷",
+          "score": "9.0",
+          "history_tag": ""
+        },
+        {
+          "rank": 12,
+          "book_id": "9000000000000000001",
+          "heat": "8236万热度",
+          "review_tag": "17人二刷",
+          "score": "9.6",
+          "history_tag": "·历史上榜"
+        },
+        {
+          "rank": 13,
+          "book_id": "9000000000000000002",
+          "heat": "8099万热度",
+          "review_tag": "24人二刷",
+          "score": "9.4",
+          "history_tag": ""
+        },
+        {
+          "rank": 14,
+          "book_id": "9000000000000000003",
+          "heat": "7962万热度",
+          "review_tag": "8人二刷",
+          "score": "9.7",
+          "history_tag": ""
+        },
+        {
+          "rank": 15,
+          "book_id": "9000000000000000004",
+          "heat": "7825万热度",
+          "review_tag": "15人二刷",
+          "score": "9.2",
+          "history_tag": "·历史上榜"
+        },
+        {
+          "rank": 16,
+          "book_id": "9000000000000000005",
+          "heat": "7688万热度",
+          "review_tag": "22人二刷",
+          "score": "9.3",
+          "history_tag": ""
+        }
+      ]
+    }
+  ]
+}

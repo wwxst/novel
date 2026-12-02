@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000010",
+    "name": "深夜食堂手记",
+    "author": "何小满",
+    "abstraction": "凌晨两点还亮着的那家小馆，只做熟客的菜。",
+    "category": "都市·美食",
+    "tags": [
+      "都市",
+      "美食",
+      "手记"
+    ],
+    "serial_count": 2,
+    "is_finish": 1,
+    "word_number": 2026,
+    "score": "8.9",
+    "read_count": 190223,
+    "cover_url": "mock://covers/10.webp",
+    "color_dominate": "#473A2E",
+    "last_chapter_title": "第2章 晴窗",
+    "last_chapter_update_time": 1795450348816
+  },
+  "category_schema": [
+    {
+      "category_id": 1110,
+      "name": "都市",
+      "schema": "replica://categorySearch?categoryId=1110&genreType=0"
+    },
+    {
+      "category_id": 1111,
+      "name": "美食",
+      "schema": "replica://categorySearch?categoryId=1111&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 2,
+    "is_finish": 1
+  }
+}

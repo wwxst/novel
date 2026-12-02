@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000002",
+    "name": "长夜灯火",
+    "author": "沈砚",
+    "abstraction": "一间通宵亮灯的便利店，收留了半座城市睡不着的人。",
+    "category": "都市·现实",
+    "tags": [
+      "都市",
+      "现实",
+      "长夜"
+    ],
+    "serial_count": 30,
+    "is_finish": 0,
+    "word_number": 28561,
+    "score": "9.4",
+    "read_count": 982310,
+    "cover_url": "mock://covers/2.webp",
+    "color_dominate": "#2E3A46",
+    "last_chapter_title": "第30章 山门",
+    "last_chapter_update_time": 1795423228816
+  },
+  "category_schema": [
+    {
+      "category_id": 1030,
+      "name": "都市",
+      "schema": "replica://categorySearch?categoryId=1030&genreType=0"
+    },
+    {
+      "category_id": 1031,
+      "name": "现实",
+      "schema": "replica://categorySearch?categoryId=1031&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 30,
+    "is_finish": 0
+  }
+}

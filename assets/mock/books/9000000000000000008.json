@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000008",
+    "name": "星尘档案",
+    "author": "程野",
+    "abstraction": "档案室最深处有一只抽屉，编号是一片星图的坐标。",
+    "category": "科幻·档案",
+    "tags": [
+      "科幻",
+      "星尘",
+      "档案"
+    ],
+    "serial_count": 6,
+    "is_finish": 0,
+    "word_number": 5661,
+    "score": "9.5",
+    "read_count": 876102,
+    "cover_url": "mock://covers/8.webp",
+    "color_dominate": "#25303B",
+    "last_chapter_title": "第6章 暗河",
+    "last_chapter_update_time": 1795443388816
+  },
+  "category_schema": [
+    {
+      "category_id": 1090,
+      "name": "科幻",
+      "schema": "replica://categorySearch?categoryId=1090&genreType=0"
+    },
+    {
+      "category_id": 1091,
+      "name": "档案",
+      "schema": "replica://categorySearch?categoryId=1091&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 6,
+    "is_finish": 0
+  }
+}

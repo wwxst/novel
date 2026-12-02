@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000001",
+    "name": "山海旧闻",
+    "author": "林间客",
+    "abstraction": "旧地图上多出一条不存在的路，他顺着它走进了山里的雾。",
+    "category": "悬疑·寻宝",
+    "tags": [
+      "悬疑",
+      "寻宝",
+      "山海"
+    ],
+    "serial_count": 30,
+    "is_finish": 1,
+    "word_number": 28431,
+    "score": "9.6",
+    "read_count": 1739125,
+    "cover_url": "mock://covers/1.webp",
+    "color_dominate": "#383030",
+    "last_chapter_title": "第30章 窄门",
+    "last_chapter_update_time": 1795419628816
+  },
+  "category_schema": [
+    {
+      "category_id": 1020,
+      "name": "悬疑",
+      "schema": "replica://categorySearch?categoryId=1020&genreType=0"
+    },
+    {
+      "category_id": 1021,
+      "name": "寻宝",
+      "schema": "replica://categorySearch?categoryId=1021&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 30,
+    "is_finish": 1
+  }
+}

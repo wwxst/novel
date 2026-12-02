@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000005",
+    "name": "拾光邮局",
+    "author": "苏晚",
+    "abstraction": "邮局只收一种信：写给已经离开的人。",
+    "category": "都市·治愈",
+    "tags": [
+      "都市",
+      "治愈",
+      "邮局"
+    ],
+    "serial_count": 12,
+    "is_finish": 0,
+    "word_number": 11148,
+    "score": "9.3",
+    "read_count": 512336,
+    "cover_url": "mock://covers/5.webp",
+    "color_dominate": "#4A3B33",
+    "last_chapter_title": "第12章 风起",
+    "last_chapter_update_time": 1795432948816
+  },
+  "category_schema": [
+    {
+      "category_id": 1060,
+      "name": "都市",
+      "schema": "replica://categorySearch?categoryId=1060&genreType=0"
+    },
+    {
+      "category_id": 1061,
+      "name": "治愈",
+      "schema": "replica://categorySearch?categoryId=1061&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 12,
+    "is_finish": 0
+  }
+}

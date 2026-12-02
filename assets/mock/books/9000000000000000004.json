@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000004",
+    "name": "北境列车",
+    "author": "顾远舟",
+    "abstraction": "一列没有终点的夜车，载着十二个各怀心事的人。",
+    "category": "悬疑·列车",
+    "tags": [
+      "悬疑",
+      "列车",
+      "北境"
+    ],
+    "serial_count": 12,
+    "is_finish": 1,
+    "word_number": 11557,
+    "score": "9.2",
+    "read_count": 664821,
+    "cover_url": "mock://covers/4.webp",
+    "color_dominate": "#313A44",
+    "last_chapter_title": "第12章 尾声",
+    "last_chapter_update_time": 1795429348816
+  },
+  "category_schema": [
+    {
+      "category_id": 1050,
+      "name": "悬疑",
+      "schema": "replica://categorySearch?categoryId=1050&genreType=0"
+    },
+    {
+      "category_id": 1051,
+      "name": "列车",
+      "schema": "replica://categorySearch?categoryId=1051&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 12,
+    "is_finish": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000012",
+    "name": "空白之书",
+    "author": "佚名",
+    "abstraction": "一本没有章节的书，用来验证空态页。",
+    "category": "实验·留白",
+    "tags": [
+      "实验",
+      "留白",
+      "空白"
+    ],
+    "serial_count": 0,
+    "is_finish": 0,
+    "word_number": 0,
+    "score": "0.0",
+    "read_count": 0,
+    "cover_url": "mock://covers/12.webp",
+    "color_dominate": "#3A3A3A",
+    "last_chapter_title": "",
+    "last_chapter_update_time": 1795417888816
+  },
+  "category_schema": [
+    {
+      "category_id": 1130,
+      "name": "实验",
+      "schema": "replica://categorySearch?categoryId=1130&genreType=0"
+    },
+    {
+      "category_id": 1131,
+      "name": "留白",
+      "schema": "replica://categorySearch?categoryId=1131&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 0,
+    "is_finish": 0
+  }
+}

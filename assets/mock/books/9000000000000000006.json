@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000006",
+    "name": "雾中灯塔",
+    "author": "陈屿",
+    "abstraction": "灯塔守了三十年，直到那晚海上传来不该有的汽笛声。",
+    "category": "悬疑·海岛",
+    "tags": [
+      "悬疑",
+      "海岛",
+      "灯塔"
+    ],
+    "serial_count": 12,
+    "is_finish": 1,
+    "word_number": 11371,
+    "score": "9.1",
+    "read_count": 438917,
+    "cover_url": "mock://covers/6.webp",
+    "color_dominate": "#2B3540",
+    "last_chapter_title": "第12章 驿站",
+    "last_chapter_update_time": 1795436548816
+  },
+  "category_schema": [
+    {
+      "category_id": 1070,
+      "name": "悬疑",
+      "schema": "replica://categorySearch?categoryId=1070&genreType=0"
+    },
+    {
+      "category_id": 1071,
+      "name": "海岛",
+      "schema": "replica://categorySearch?categoryId=1071&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 12,
+    "is_finish": 1
+  }
+}

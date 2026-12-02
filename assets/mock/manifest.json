@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-23",
+  "generator": "tools/generate_mock_assets.mjs",
+  "text_policy": "全部正文为本脚本内自写测试文本，不含任何原版或第三方版权正文",
+  "book_count": 12,
+  "chapter_file_count": 148,
+  "rank_tab_count": 5,
+  "covers": "不生成图片；封面用 color_dominate 纯色块占位（任务要求）"
+}

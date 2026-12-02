@@ -1,0 +1,48 @@
+{
+  "book_id": "9000000000000000007",
+  "total_chapters": 6,
+  "chapters": [
+    {
+      "chapter_id": "9107000000000000001",
+      "chapter_index": 0,
+      "title": "第1章 长街",
+      "word_count": 986,
+      "update_time": 1795439488816
+    },
+    {
+      "chapter_id": "9107000000000000002",
+      "chapter_index": 1,
+      "title": "第2章 雾散",
+      "word_count": 959,
+      "update_time": 1795439548816
+    },
+    {
+      "chapter_id": "9107000000000000003",
+      "chapter_index": 2,
+      "title": "第3章 潮声",
+      "word_count": 994,
+      "update_time": 1795439608816
+    },
+    {
+      "chapter_id": "9107000000000000004",
+      "chapter_index": 3,
+      "title": "第4章 雪线",
+      "word_count": 989,
+      "update_time": 1795439668816
+    },
+    {
+      "chapter_id": "9107000000000000005",
+      "chapter_index": 4,
+      "title": "第5章 驿站",
+      "word_count": 1005,
+      "update_time": 1795439728816
+    },
+    {
+      "chapter_id": "9107000000000000006",
+      "chapter_index": 5,
+      "title": "第6章 纸鸢",
+      "word_count": 1033,
+      "update_time": 1795439788816
+    }
+  ]
+}

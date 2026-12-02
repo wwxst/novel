@@ -1,0 +1,20 @@
+{
+  "book_id": "9000000000000000011",
+  "total_chapters": 2,
+  "chapters": [
+    {
+      "chapter_id": "9111000000000000001",
+      "chapter_index": 0,
+      "title": "第1章 尘埃",
+      "word_count": 975,
+      "update_time": 1795453888816
+    },
+    {
+      "chapter_id": "9111000000000000002",
+      "chapter_index": 1,
+      "title": "第2章 烟尘",
+      "word_count": 952,
+      "update_time": 1795453948816
+    }
+  ]
+}

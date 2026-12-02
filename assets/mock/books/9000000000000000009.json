@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000009",
+    "name": "春山可望",
+    "author": "江迟",
+    "abstraction": "她在春天上山，带着一封没有署名的婚书。",
+    "category": "古言·山水",
+    "tags": [
+      "古言",
+      "山水",
+      "春山"
+    ],
+    "serial_count": 6,
+    "is_finish": 1,
+    "word_number": 5372,
+    "score": "9.2",
+    "read_count": 288401,
+    "cover_url": "mock://covers/9.webp",
+    "color_dominate": "#3D4A35",
+    "last_chapter_title": "第6章 春信",
+    "last_chapter_update_time": 1795446988816
+  },
+  "category_schema": [
+    {
+      "category_id": 1100,
+      "name": "古言",
+      "schema": "replica://categorySearch?categoryId=1100&genreType=0"
+    },
+    {
+      "category_id": 1101,
+      "name": "山水",
+      "schema": "replica://categorySearch?categoryId=1101&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 6,
+    "is_finish": 1
+  }
+}

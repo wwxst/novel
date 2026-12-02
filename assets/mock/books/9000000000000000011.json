@@ -1,0 +1,39 @@
+{
+  "book": {
+    "book_id": "9000000000000000011",
+    "name": "旧巷回声",
+    "author": "宋知野",
+    "abstraction": "拆迁队进场那天，巷子里多出了一间从未登记的旧屋。",
+    "category": "悬疑·都市",
+    "tags": [
+      "悬疑",
+      "旧巷",
+      "回声"
+    ],
+    "serial_count": 2,
+    "is_finish": 1,
+    "word_number": 1927,
+    "score": "9.0",
+    "read_count": 174530,
+    "cover_url": "mock://covers/11.webp",
+    "color_dominate": "#352E2A",
+    "last_chapter_title": "第2章 烟尘",
+    "last_chapter_update_time": 1795453948816
+  },
+  "category_schema": [
+    {
+      "category_id": 1120,
+      "name": "悬疑",
+      "schema": "replica://categorySearch?categoryId=1120&genreType=0"
+    },
+    {
+      "category_id": 1121,
+      "name": "都市",
+      "schema": "replica://categorySearch?categoryId=1121&genreType=0"
+    }
+  ],
+  "catalog_summary": {
+    "total_chapters": 2,
+    "is_finish": 1
+  }
+}

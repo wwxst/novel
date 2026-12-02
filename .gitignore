@@ -48,3 +48,19 @@ docs/evidence/**/*.apk
 .env
 .env.*
 !.env.example
+
+# Backend runtime data
+backend/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Node
+node_modules/
+tools/web_smoke/node_modules/
+
+# Local build tools (font sources, probes)
+tools/font/*.ttf
+tools/font/*.woff2
+tools/font/*.txt
+tools/probe_deps/
