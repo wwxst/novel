@@ -122,3 +122,8 @@ GET /api/v1/shelf -> 200 1ms
 GET /api/v1/progress/9000000000000000001 -> 200 2ms
 PUT /api/v1/shelf -> 200 4ms
 PUT /api/v1/progress/9000000000000000001 -> 200 2ms
+GET /api/v1/shelf -> 200 64ms
+GET /api/v1/books?feed=recommend -> 200 0ms
+GET /api/v1/progress/9000000000000000001 -> 200 46ms
+PUT /api/v1/shelf -> 200 134ms
+PUT /api/v1/progress/9000000000000000001 -> 200 80ms
