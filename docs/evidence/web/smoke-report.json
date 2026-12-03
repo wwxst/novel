@@ -3,37 +3,37 @@
     {
       "name": "open home",
       "ok": true,
-      "ms": 5162
+      "ms": 8140
     },
     {
       "name": "open book detail",
       "ok": true,
-      "ms": 3248
+      "ms": 3272
     },
     {
       "name": "open reader",
       "ok": true,
-      "ms": 5294
+      "ms": 5027
     },
     {
       "name": "search",
       "ok": true,
-      "ms": 2993
+      "ms": 2887
     },
     {
       "name": "rank",
       "ok": true,
-      "ms": 3152
+      "ms": 3997
     },
     {
       "name": "shelf",
       "ok": true,
-      "ms": 2346
+      "ms": 2252
     },
     {
       "name": "mine",
       "ok": true,
-      "ms": 2339
+      "ms": 2260
     }
   ],
   "errors": []
