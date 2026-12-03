@@ -44,8 +44,38 @@ class DownloadRepository {
 
   Stream<BookDownloadState> watch(String bookId) async* {
     final current = _states[bookId];
-    if (current != null) yield current;
+    if (current != null) {
+      yield current;
+    } else {
+      // 冷启动后内存状态为空，但已下载章节仍在库里：
+      // 以缓存章节数恢复状态，避免下载管理页误显示「尚未下载本书」。
+      final restored = await _restoreState(bookId);
+      if (restored != null) {
+        _states[bookId] = restored;
+        yield restored;
+      }
+    }
     yield* _controller.stream.where((s) => s.bookId == bookId);
+  }
+
+  Future<BookDownloadState?> _restoreState(String bookId) async {
+    final cached = await _chapters.cachedChapterIds(bookId);
+    if (cached.isEmpty) return null;
+    var total = cached.length;
+    try {
+      final catalog = await _chapters.catalog(bookId);
+      if (catalog.chapters.isNotEmpty) total = catalog.chapters.length;
+    } catch (_) {
+      // 离线且目录未缓存时，以已缓存章节数作为总数。
+    }
+    final done = cached.length.clamp(0, total);
+    return BookDownloadState(
+      bookId: bookId,
+      total: total,
+      done: done,
+      failed: 0,
+      downloading: false,
+    );
   }
 
   BookDownloadState? stateOf(String bookId) => _states[bookId];
