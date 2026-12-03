@@ -27,11 +27,22 @@ class ReaderController extends ChangeNotifier {
     required this.graph,
     required this.bookId,
     this.initialChapterId,
+    this.initialAnchor,
+    this.initialAnchorIsContentIndex = false,
   });
 
   final AppGraph graph;
   final String bookId;
   final String? initialChapterId;
+
+  /// 从书签/笔记进入时的精确定位（优先于上次阅读进度）。
+  final ProgressAnchor? initialAnchor;
+
+  /// [initialAnchor.paragraphIndex] 是否为「正文块下标」。
+  ///
+  /// 书签存的是排版块下标（可直接用）；划线存的是正文块下标，
+  /// 有合成标题块时需 +1，因此要等分页完成后再换算。
+  final bool initialAnchorIsContentIndex;
 
   // ---------------------------------------------------------------------------
   // 状态
@@ -111,8 +122,8 @@ class ReaderController extends ChangeNotifier {
         return;
       }
 
-      var targetChapterId = initialChapterId;
-      ProgressAnchor? anchor;
+      var targetChapterId = initialChapterId ?? initialAnchor?.chapterId;
+      var anchor = initialAnchor;
       if (targetChapterId == null) {
         final progress = await graph.progress.load(bookId);
         if (progress != null) {
@@ -163,19 +174,28 @@ class ReaderController extends ChangeNotifier {
 
     if (page != null) {
       pageIndex = page.clamp(0, paginatedChapter.pageCount - 1);
-    } else if (anchor != null) {
+    } else if (anchor != null && anchor.chapterId == content.chapterId) {
+      // 正文块下标 → 排版块下标（合成标题时 +1）。
+      final resolved = initialAnchorIsContentIndex && anchor == initialAnchor
+          ? anchor.copyWith(
+              paragraphIndex: paginatedChapter.paginationBlockIndexOf(
+                anchor.paragraphIndex,
+              ),
+            )
+          : anchor;
       final restored = paginatedChapter.positionRestorer().restore(
-            anchor,
+            resolved,
             paginatedChapter.fingerprint,
           );
       pageIndex = restored.pageIndex;
       if (restored.fallback == AnchorFallback.chapterStart &&
-          anchor.chapterId == content.chapterId &&
           !_restorePromptShown) {
         _restorePromptShown = true;
         _pendingRestoreNotice = '排版已变化，未能精确定位，已回到本章开头';
       }
     } else {
+      // 锚点属于其他章节（跨章跳转/上一章）时从本章开头开始，
+      // 不能拿别的章节的段落下标去恢复。
       pageIndex = 0;
     }
     await _loadHighlights();

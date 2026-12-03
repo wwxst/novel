@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../bootstrap/providers.dart';
 import '../../design/tokens.dart';
 import '../../features/reader/reader_screen.dart';
+import '../../reader/layout/position_restorer.dart';
 import '../../widgets/state_views.dart';
 
 /// 书签与笔记页：书签列表 + 划线笔记列表，支持跳转与删除。
@@ -94,6 +95,9 @@ class _AnnotationsScreenState extends ConsumerState<AnnotationsScreen> {
                             onTap: () => _open(
                               context,
                               chapterId: item.chapterId,
+                              paragraphIndex: item.paragraphIndex,
+                              charOffsetInParagraph:
+                                  item.charOffsetInParagraph,
                             ),
                           );
                         },
@@ -167,6 +171,9 @@ class _AnnotationsScreenState extends ConsumerState<AnnotationsScreen> {
                             onTap: () => _open(
                               context,
                               chapterId: item.chapterId,
+                              paragraphIndex: item.paragraphIndex,
+                              charOffsetInParagraph: item.startOffset,
+                              isContentIndex: true,
                             ),
                           );
                         },
@@ -179,12 +186,28 @@ class _AnnotationsScreenState extends ConsumerState<AnnotationsScreen> {
     );
   }
 
-  void _open(BuildContext context, {required String chapterId}) {
+  /// 打开阅读器并精确定位到书签/划线的段落位置。
+  ///
+  /// 书签存的是排版块下标，划线存的是正文块下标（合成标题时需 +1），
+  /// 由 `initialAnchorIsContentIndex` 区分，阅读器分页后再换算。
+  void _open(
+    BuildContext context, {
+    required String chapterId,
+    int paragraphIndex = 0,
+    int charOffsetInParagraph = 0,
+    bool isContentIndex = false,
+  }) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ReaderScreen(
           bookId: widget.bookId,
           initialChapterId: chapterId,
+          initialAnchor: ProgressAnchor(
+            chapterId: chapterId,
+            paragraphIndex: paragraphIndex,
+            charOffsetInParagraph: charOffsetInParagraph,
+          ),
+          initialAnchorIsContentIndex: isContentIndex,
         ),
       ),
     );

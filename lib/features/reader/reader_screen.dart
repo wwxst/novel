@@ -8,6 +8,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../../bootstrap/providers.dart';
 import '../../design/tokens.dart';
 import '../../domain/models/reader_settings.dart';
+import '../../reader/layout/position_restorer.dart';
 import '../../reader/layout/reader_layout_spec.dart';
 import '../../reader/layout/reader_paginator.dart';
 import '../../domain/models/chapter.dart';
@@ -30,10 +31,18 @@ class ReaderScreen extends ConsumerStatefulWidget {
     super.key,
     required this.bookId,
     this.initialChapterId,
+    this.initialAnchor,
+    this.initialAnchorIsContentIndex = false,
   });
 
   final String bookId;
   final String? initialChapterId;
+
+  /// 从书签/笔记跳转时的精确位置（优先于上次阅读进度）。
+  final ProgressAnchor? initialAnchor;
+
+  /// 锚点的段落下标是否为正文块下标（划线是，书签不是）。
+  final bool initialAnchorIsContentIndex;
 
   @override
   ConsumerState<ReaderScreen> createState() => _ReaderScreenState();
@@ -53,6 +62,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       graph: ref.read(appGraphProvider),
       bookId: widget.bookId,
       initialChapterId: widget.initialChapterId,
+      initialAnchor: widget.initialAnchor,
+      initialAnchorIsContentIndex: widget.initialAnchorIsContentIndex,
     );
     _controller.addListener(_onControllerChanged);
     _toastSub = _controller.toasts.listen((message) {

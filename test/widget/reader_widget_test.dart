@@ -9,6 +9,7 @@ import 'package:novel/bootstrap/app_graph.dart';
 import 'package:novel/bootstrap/providers.dart';
 import 'package:novel/data/db/app_database.dart';
 import 'package:novel/features/reader/reader_screen.dart';
+import 'package:novel/reader/layout/position_restorer.dart';
 import 'package:novel/reader/ui/pager.dart';
 
 /// 阅读器 Widget 测试。
@@ -83,5 +84,49 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
+  });
+
+  testWidgets('从划线锚点进入时定位到对应章节', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+
+    late String chapterId;
+    await tester.runAsync(() async {
+      await graph.books.detail('9000000000000000001');
+      final catalog = await graph.chapters.catalog('9000000000000000001');
+      chapterId = catalog.chapters[2].chapterId;
+      await graph.chapters.chapter('9000000000000000001', chapterId);
+    });
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appGraphProvider.overrideWithValue(graph)],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: ReaderScreen(
+            bookId: '9000000000000000001',
+            initialChapterId: chapterId,
+            initialAnchor: ProgressAnchor(
+              chapterId: chapterId,
+              paragraphIndex: 2,
+              charOffsetInParagraph: 0,
+            ),
+            initialAnchorIsContentIndex: true,
+          ),
+        ),
+      ),
+    );
+    for (var round = 0; round < 8; round++) {
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+      });
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.byType(ReaderPager).evaluate().isNotEmpty) break;
+    }
+
+    expect(find.byType(ReaderPager), findsOneWidget);
+    // 页脚显示章标题（第 3 章），证明没有退回第 1 章。
+    expect(find.textContaining('第3章'), findsWidgets);
   });
 }
