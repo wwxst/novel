@@ -197,8 +197,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
                       settings: settings,
                       highlights: highlights,
                       onTurn: _handleTurn,
-                      onLongPressLine: (blockIndex, text, position) =>
-                          _controller.selectLine(blockIndex, text, position),
+                      onLongPressLine:
+                          (blockIndex, text, position, charStart, charEnd) =>
+                              _controller.selectLine(
+                                blockIndex,
+                                text,
+                                position,
+                                charStart: charStart,
+                                charEnd: charEnd,
+                              ),
                     ),
                   ),
                   // Web：整章 DOM 文本镜像（Ctrl+F/选择/复制/读屏）。

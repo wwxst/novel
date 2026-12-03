@@ -209,46 +209,66 @@ class ReaderPagePainter extends CustomPainter {
       blockIndex: blockIndex,
       charStart: charStart,
       charEnd: charEnd,
+      painter: painter,
       left: left,
       top: drawTop,
-      width: painter.width,
-      height: spec.fontSizePx.toDouble(),
     );
 
     painter.paint(canvas, Offset(left, drawTop));
     painter.dispose();
   }
 
+  /// 按字符区间绘制划线。
+  ///
+  /// 用 [TextPainter.getBoxesForSelection] 取真实字形盒，而不是按字数比例换算：
+  /// 中英混排、标点与两端对齐加字距时，等比例会明显偏移。
   void _paintHighlights({
     required Canvas canvas,
     required int blockIndex,
     required int charStart,
     required int charEnd,
+    required TextPainter painter,
     required double left,
     required double top,
-    required double width,
-    required double height,
   }) {
     final ranges = highlights[blockIndex];
     if (ranges == null || ranges.isEmpty) return;
+    final lineLength = charEnd - charStart;
+    final paint = Paint()..color = palette.highlight.withValues(alpha: 0.25);
     for (final range in ranges) {
       if (range.end <= charStart || range.start >= charEnd) continue;
-      // 近似比例定位：行内线性换算（同一行内字符宽度接近）。
-      final lineLength = charEnd - charStart;
       final localStart = (range.start - charStart).clamp(0, lineLength);
       final localEnd = (range.end - charStart).clamp(0, lineLength);
-      final startRatio = localStart / lineLength;
-      final endRatio = localEnd / lineLength;
-      final rect = Rect.fromLTWH(
-        left + width * startRatio,
-        top - 2,
-        width * (endRatio - startRatio),
-        height + 4,
+      if (localEnd <= localStart) continue;
+      final boxes = painter.getBoxesForSelection(
+        TextSelection(baseOffset: localStart, extentOffset: localEnd),
       );
-      canvas.drawRect(
-        rect,
-        Paint()..color = palette.highlight.withValues(alpha: 0.25),
-      );
+      if (boxes.isEmpty) {
+        // 理论上不会发生；保底按比例绘制，避免划线整段消失。
+        final startRatio = localStart / lineLength;
+        final endRatio = localEnd / lineLength;
+        canvas.drawRect(
+          Rect.fromLTWH(
+            left + painter.width * startRatio,
+            top - 2,
+            painter.width * (endRatio - startRatio),
+            spec.fontSizePx + 4,
+          ),
+          paint,
+        );
+        continue;
+      }
+      for (final box in boxes) {
+        canvas.drawRect(
+          Rect.fromLTRB(
+            left + box.left,
+            top - 2,
+            left + box.right,
+            top + spec.fontSizePx + 4,
+          ),
+          paint,
+        );
+      }
     }
   }
 

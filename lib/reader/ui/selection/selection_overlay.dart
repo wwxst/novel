@@ -2,19 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../design/tokens.dart';
 
-/// 段落选择结果（长按进入「按段选择」模式）。
-class ParagraphSelection {
-  const ParagraphSelection({
-    required this.blockIndex,
-    required this.text,
-    required this.rect,
-  });
-
-  final int blockIndex;
-  final String text;
-  final Rect rect;
-}
-
 /// 划线/笔记操作条。
 class SelectionActionBar extends StatelessWidget {
   const SelectionActionBar({

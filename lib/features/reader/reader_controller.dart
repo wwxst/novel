@@ -625,17 +625,34 @@ class ReaderController extends ChangeNotifier {
   // 长按选段 / 划线 / 笔记
   // ---------------------------------------------------------------------------
 
-  void selectLine(int blockIndex, String text, Offset globalPosition) {
+  /// 选中一行文本。
+  ///
+  /// [charStart]/[charEnd] 是相对所在块正文的偏移，划线时直接落库，
+  /// 不再用 `indexOf` 反查（同一段出现重复文字时会定位到错误位置）。
+  void selectLine(
+    int blockIndex,
+    String text,
+    Offset globalPosition, {
+    int charStart = -1,
+    int charEnd = -1,
+  }) {
     selectedBlockIndex = blockIndex;
     selectedText = text;
     selectedGlobalPosition = globalPosition;
+    _selectedCharStart = charStart;
+    _selectedCharEnd = charEnd;
     _notify();
   }
+
+  int _selectedCharStart = -1;
+  int _selectedCharEnd = -1;
 
   void clearSelection() {
     selectedBlockIndex = null;
     selectedText = '';
     selectedGlobalPosition = null;
+    _selectedCharStart = -1;
+    _selectedCharEnd = -1;
     _notify();
   }
 
@@ -648,15 +665,26 @@ class ReaderController extends ChangeNotifier {
     final block = content.contentBlocksSafe(contentIndex);
     if (block == null) return;
     final text = selectedText.isEmpty ? block.text : selectedText;
-    final start = block.text.indexOf(text);
+    final int start;
+    final int end;
+    if (_selectedCharStart >= 0 &&
+        _selectedCharEnd > _selectedCharStart &&
+        _selectedCharEnd <= block.text.length) {
+      start = _selectedCharStart;
+      end = _selectedCharEnd;
+    } else {
+      final index = block.text.indexOf(text);
+      start = index < 0 ? 0 : index;
+      end = index < 0 ? text.length : index + text.length;
+    }
     await graph.annotations.addHighlight(
       bookId: bookId,
       chapterId: content.chapterId,
       chapterIndex: chapterIndex,
       chapterTitle: content.title,
       paragraphIndex: contentIndex,
-      startOffset: start < 0 ? 0 : start,
-      endOffset: start < 0 ? text.length : start + text.length,
+      startOffset: start,
+      endOffset: end,
       text: text,
       colorIndex: colorIndex,
       note: note,

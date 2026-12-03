@@ -37,9 +37,15 @@ class ReaderPager extends StatefulWidget {
   final ReaderSettings settings;
   final PageTurnCallback onTurn;
 
-  /// 长按某一行：用于划线/复制/笔记。参数为（排版块下标, 行文本）。
-  final void Function(int blockIndex, String text, Offset globalPosition)?
-      onLongPressLine;
+  /// 长按某一行：用于划线/复制/笔记。
+  /// 参数为（排版块下标, 行文本, 全局坐标, 行内起止字符偏移）。
+  final void Function(
+    int blockIndex,
+    String text,
+    Offset globalPosition,
+    int charStart,
+    int charEnd,
+  )? onLongPressLine;
   final Map<int, List<({int start, int end})>> highlights;
 
   @override
@@ -141,7 +147,7 @@ class _ReaderPagerState extends State<ReaderPager>
         final text = widget
             .paginated.chapter.blocks[contentIndex].text
             .substring(line.charStart, line.charEnd);
-        handler(line.blockIndex, text, global);
+        handler(line.blockIndex, text, global, line.charStart, line.charEnd);
         return;
       }
     }
