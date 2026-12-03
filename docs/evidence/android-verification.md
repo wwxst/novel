@@ -36,6 +36,7 @@
 | 我的 | tab 4 | PASS，未登录态、书架/历史计数、入口齐全 | `mine.png` |
 | 设置 | 我的→设置 | PASS，字号 28dp 已持久化、数据源/备份入口 | `app-settings.png` |
 | 备份导出 | 设置→导出备份 | PASS，剪贴板写入含 `format_version` 的 JSON | `backup-export.png` |
+| 离线阅读 | 飞行模式→重开→已读章节 | PASS，缓存章节正常渲染（第8章 1/9） | `offline-shelf.png`、`offline-reader.png` |
 | 消息页 | 我的→消息 | PASS，明确「推送将在接入服务端后开放」 | `app-settings.png` 前序截图 |
 
 ## 本轮修复的缺陷（均由模拟器实测发现）
