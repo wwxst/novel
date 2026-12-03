@@ -45,6 +45,14 @@ class ShelfRepository {
 
   Future<void> add(Book book) async {
     final now = _clock().millisecondsSinceEpoch;
+    // 已有阅读进度时回填，避免「先读后加书架」显示未读。
+    final progress = await AppDatabase.progress
+        .record(book.bookId)
+        .get(_db.db);
+    final chapterTitle = progress?['chapter_id'] as String? ?? '';
+    final progressRate =
+        (progress?['book_page_progress'] as num?)?.toDouble() ?? 0.0;
+    final lastReadTime = (progress?['ms_timestamp'] as num?)?.toInt() ?? 0;
     await AppDatabase.shelf.record(book.bookId).put(_db.db, {
       'book_id': book.bookId,
       'add_type': 0,
@@ -55,14 +63,14 @@ class ShelfRepository {
       'is_chased_updates': false,
       'booklist_id': '',
       'sort_index': 0,
-      'last_read_time': 0,
+      'last_read_time': lastReadTime,
       'book_name': book.name,
       'author_name': book.author,
       'cover_url': book.coverUrl,
       'color_dominate': book.colorDominate,
       'last_chapter_title': book.lastChapterTitle,
-      'last_read_chapter_title': '',
-      'last_read_progress': 0.0,
+      'last_read_chapter_title': chapterTitle,
+      'last_read_progress': progressRate,
     });
   }
 

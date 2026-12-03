@@ -30,6 +30,13 @@
 | 进度持久化 | 退出阅读器→重进详情 | PASS，按钮变「继续阅读」，显示「读到 第8章」 | `resume-detail.png` |
 | 进度恢复 | 点击「继续阅读」 | PASS，回到第 8 章、夜间主题、原页码 | `resume-reader.png` |
 | 加入书架 | 详情→加入书架 | PASS，按钮变「已在书架」 | `shelf.png` |
+| 书架进度 | 书架 tab | PASS，「读到 第8章 · 11%」（实时读取进度记录） | `shelf-tab.png` |
+| 搜索 | 热词「山海」 | PASS，结果 1 本，历史写入 | `search-landing.png`、`search-results.png` |
+| 榜单 | 书城→榜单 | PASS，5 tab + 排名/热度/评分 | `rank.png` |
+| 我的 | tab 4 | PASS，未登录态、书架/历史计数、入口齐全 | `mine.png` |
+| 设置 | 我的→设置 | PASS，字号 28dp 已持久化、数据源/备份入口 | `app-settings.png` |
+| 备份导出 | 设置→导出备份 | PASS，剪贴板写入含 `format_version` 的 JSON | `backup-export.png` |
+| 消息页 | 我的→消息 | PASS，明确「推送将在接入服务端后开放」 | `app-settings.png` 前序截图 |
 
 ## 本轮修复的缺陷（均由模拟器实测发现）
 
@@ -40,6 +47,7 @@
 | 3 | 最后一行被页脚遮挡 | 分页内容盒与绘制区域高度不一致 | `LayoutBuilder` 实测可用尺寸，分页与绘制共用 |
 | 4 | 详情页进度不刷新 | `FutureProvider` 缓存了旧值 | 改为 `StreamProvider` 订阅库变更 |
 | 5 | 分页视口未扣系统栏 | 使用整屏尺寸 | 扣除 SafeArea 后的尺寸 |
+| 6 | 先读后加书架显示「未读」 | 书架冗余字段是加入时快照 | `ShelfRepository.add` 回填进度；书架卡片实时订阅进度 |
 
 ## 未覆盖
 

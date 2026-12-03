@@ -162,6 +162,14 @@ class _ShelfCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // 进度以库中的实时记录为准；书架冗余字段可能是加入书架时的旧快照。
+    final progress = ref.watch(progressProvider(item.bookId)).value;
+    final subtitle = progress != null
+        ? '读到 第${progress.chapterIndex + 1}章 · '
+            '${(progress.chapterProgressRate * 100).toStringAsFixed(0)}%'
+        : (item.lastReadChapterTitle.isEmpty
+            ? '未读'
+            : '读到 ${item.lastReadChapterTitle}');
     return GestureDetector(
       onTap: () => context.push('/book/${item.bookId}'),
       onLongPress: () => _showActions(context, ref),
@@ -197,9 +205,7 @@ class _ShelfCard extends ConsumerWidget {
             ),
           ),
           Text(
-            item.lastReadChapterTitle.isEmpty
-                ? '未读'
-                : '读到 ${item.lastReadChapterTitle}',
+            subtitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(

@@ -152,6 +152,30 @@ void main() {
       expect(await repo.contains(book.bookId), isFalse);
     });
 
+    test('先读后加书架：回填最近阅读章节与进度', () async {
+      final api = MockApi(assetLoader: assetLoader);
+      final book = (await api.getBookList(FeedKind.recommend)).first;
+      final progress = ProgressRepository(db);
+      final shelf = ShelfRepository(db);
+
+      await progress.saveNow(
+        progress
+            .newProgress(
+              bookId: book.bookId,
+              chapterId: 'c8',
+              chapterIndex: 7,
+              fingerprint: 'fp',
+            )
+            .copyWith(pageIndex: 2, bookPageProgress: 0.23),
+      );
+      await shelf.add(book);
+
+      final item = (await shelf.shelf()).first;
+      expect(item.lastReadChapterTitle, 'c8');
+      expect(item.lastReadProgress, closeTo(0.23, 1e-9));
+      expect(item.lastReadTime, greaterThan(0));
+    });
+
     test('历史记录写入与清空', () async {
       final api = MockApi(assetLoader: assetLoader);
       final book = (await api.getBookList(FeedKind.recommend)).first;
