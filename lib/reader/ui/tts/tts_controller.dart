@@ -34,9 +34,11 @@ class TtsController {
     int startBlock = 0,
     void Function(int blockIndex)? onBlock,
     void Function()? onComplete,
+    void Function(String message)? onError,
   }) async {
     if (!_ready) return;
     _speaking = true;
+    Object? failure;
     for (var i = startBlock; i < chapter.blocks.length; i++) {
       if (!_speaking) return;
       final block = chapter.blocks[i];
@@ -49,10 +51,26 @@ class TtsController {
       _tts.setCancelHandler(() {
         if (!completer.isCompleted) completer.complete();
       });
-      await _tts.speak(block.text);
+      // 合成失败（如设备缺少离线语音包、引擎需联网）必须结束等待，
+      // 否则 UI 会停在"朗读中"但永远没有声音。
+      _tts.setErrorHandler((message) {
+        failure = message ?? '语音合成失败';
+        if (!completer.isCompleted) completer.complete();
+      });
+      try {
+        await _tts.speak(block.text);
+      } catch (e) {
+        failure = e;
+      }
       await completer.future;
+      if (failure != null) break;
     }
     _speaking = false;
+    if (failure != null) {
+      await _tts.stop();
+      onError?.call('$failure');
+      return;
+    }
     onComplete?.call();
   }
 

@@ -7,7 +7,7 @@
 | 项 | 命令 | 状态 |
 |---|---|---|
 | Web release | `flutter build web --release` | PASS（见 `docs/evidence/web/`） |
-| Android debug APK | `gradle assembleDebug`（Gradle 9.5.0） | PASS（`build/app/outputs/flutter-apk/app-debug.apk`，173 MB） |
+| Android debug APK | `flutter build apk --debug` | PASS（`build/app/outputs/flutter-apk/app-debug.apk`，约 200 MB；已安装到 AVD） |
 | Android release APK | 需 `android/key.properties` + keystore | **阻塞：需用户提供签名** |
 | iOS 构建 | 需 macOS/Xcode | **unverified** |
 
@@ -25,17 +25,17 @@ node tools/web_smoke/mirror_acceptance.mjs
 
 ## 3. 三端验证矩阵
 
-| 功能 | Web | Android | iOS |
+| 功能 | Web | Android（AVD API 35） | iOS |
 |---|---|---|---|
-| 书城/分类/榜单/搜索 | PASS | 待模拟器 | unverified |
-| 详情/书架/我的/设置 | PASS | 待模拟器 | unverified |
-| 阅读器分页/翻页/设置 | PASS | 待模拟器 | unverified |
-| 进度保存与恢复 | 单测 PASS | 待模拟器 | unverified |
-| 离线缓存 | 单测 PASS | 待模拟器 | unverified |
-| 书签/划线/笔记 | 单测 PASS | 待模拟器 | unverified |
-| 评论 | 单测 + 联调 PASS | 待模拟器 | unverified |
-| 账号/云同步 | 联调 PASS | 待模拟器 | unverified |
-| 备份恢复 | 单测 PASS | 待模拟器 | unverified |
+| 书城/分类/榜单/搜索 | PASS | PASS（截图见 `docs/evidence/android/`） | unverified |
+| 详情/书架/我的/设置 | PASS | PASS | unverified |
+| 阅读器分页/翻页/设置 | PASS | PASS | unverified |
+| 进度保存与恢复 | 单测 PASS | PASS（重启后「继续阅读」回到原章页） | unverified |
+| 离线缓存 | 单测 PASS | PASS（飞行模式重开已读章节） | unverified |
+| 书签/划线/笔记 | 单测 PASS | 部分（长按按行选择；跨行精确选择未做） | unverified |
+| 书评（后端列表/发布/点赞） | PASS（联调 6 项） | PASS（模拟器发布 → 后端落库） | unverified |
+| 账号/云同步 | 联调 PASS | PASS（匿名登录、立即同步、冷启动拉取） | unverified |
+| 备份恢复 | 单测 PASS | PASS（导出到剪贴板） | unverified |
 | 文本镜像（Ctrl+F/选择） | PASS（`mirror_acceptance.mjs`） | 不适用 | 不适用 |
 
 ## 4. 发布前人工项

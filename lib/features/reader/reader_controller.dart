@@ -572,9 +572,11 @@ class ReaderController extends ChangeNotifier {
     }
     ttsActive = true;
     _notify();
+    // startBlock 是正文块下标，不是页码；从当前页页首块开始朗读。
+    final startBlock = _contentBlockOfPage(pageIndex);
     await tts!.speakChapter(
       content,
-      startBlock: pageIndex,
+      startBlock: startBlock,
       onBlock: (block) {
         // 朗读跟随：把页面切到对应段落。
         final targetPage = _pageOfBlock(block);
@@ -587,7 +589,22 @@ class ReaderController extends ChangeNotifier {
         ttsActive = false;
         _notify();
       },
+      onError: (message) {
+        ttsActive = false;
+        _notify();
+        _showToast('语音朗读失败：设备缺少可用语音包或引擎不可用');
+        debugPrint('ReaderController: TTS 失败：$message');
+      },
     );
+  }
+
+  /// 页首对应的正文块下标（用于 TTS 起点）。
+  int _contentBlockOfPage(int index) {
+    final p = paginated;
+    if (p == null || p.pages.isEmpty) return 0;
+    final page = p.pages[index.clamp(0, p.pages.length - 1)];
+    final contentIndex = p.contentBlockIndexOf(page.topBlockIndex);
+    return contentIndex ?? 0;
   }
 
   int? _pageOfBlock(int blockIndex) {

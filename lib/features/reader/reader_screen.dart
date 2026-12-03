@@ -44,6 +44,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   late final ReaderController _controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
   final String? mirrorViewType = registerTextMirrorView();
+  StreamSubscription<String>? _toastSub;
 
   @override
   void initState() {
@@ -54,6 +55,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
       initialChapterId: widget.initialChapterId,
     );
     _controller.addListener(_onControllerChanged);
+    _toastSub = _controller.toasts.listen((message) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(message)));
+    });
     WidgetsBinding.instance.addObserver(this);
     _controller.load();
   }
@@ -61,6 +68,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _toastSub?.cancel();
     _controller.removeListener(_onControllerChanged);
     _controller.dispose();
     WakelockPlus.disable();
@@ -80,27 +88,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
   }
 
   Future<void> _showNoteDialog(ReaderThemePalette palette) async {
-    final controller = TextEditingController();
     final note = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('添加笔记'),
-        content: TextField(
-          controller: controller,
-          maxLines: 4,
-          decoration: const InputDecoration(hintText: '写下你的想法…'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('取消'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, controller.text.trim()),
-            child: const Text('保存'),
-          ),
-        ],
-      ),
+      builder: (_) => const _NoteDialog(),
     );
     if (note != null && note.isNotEmpty) {
       await _controller.highlightSelection(note: note);
@@ -481,6 +471,47 @@ class _ReaderErrorState extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 添加笔记对话框：控制器归本 State 所有，避免退场动画期间提前释放。
+class _NoteDialog extends StatefulWidget {
+  const _NoteDialog();
+
+  @override
+  State<_NoteDialog> createState() => _NoteDialogState();
+}
+
+class _NoteDialogState extends State<_NoteDialog> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('添加笔记'),
+      content: TextField(
+        controller: _controller,
+        maxLines: 4,
+        autofocus: true,
+        decoration: const InputDecoration(hintText: '写下你的想法…'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('取消'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: const Text('保存'),
+        ),
+      ],
     );
   }
 }

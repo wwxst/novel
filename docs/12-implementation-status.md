@@ -18,7 +18,8 @@
 | 离线缓存与下载管理 | 完成 | 仓储离线回退单测 |
 | 书签 / 划线 / 笔记 | 完成 | 仓储单测 |
 | 书评（发布/列表/点赞） | 完成 | 仓储单测 + 后端集成测试 |
-| 账号（匿名登录）/ 云书架 / 进度同步 | 完成（需自部署后端） | 前后端联调测试 `test/integration/remote_api_test.dart` |
+| 账号（匿名登录）/ 云书架 / 进度双向同步 | 完成（需自部署后端） | 前后端联调测试 6 项；Android 模拟器实测见 `docs/evidence/android-backend-sync.md` |
+| 书评（后端列表/发布/点赞，离线降级本机） | 完成 | 详情页书评区；联调测试 + widget 测试；模拟器实测 `docs/evidence/android/review-posted.png` |
 | 数据备份与恢复（JSON 导出/导入/清空） | 完成 | 仓储单测 |
 | 后端（Node + SQLite 单体） | 完成 | `node --test` 5 项集成测试 |
 | 架构门禁 | 完成 | `dart run tool/arch_check.dart` |
@@ -33,6 +34,10 @@
 | 分页视口与绘制区域不一致 | 最后一行被页脚遮挡 | `LayoutBuilder` 实测可用尺寸并统一传入分页 |
 | 详情页进度不刷新 | 显示「读到 第1章」 | `progressProvider` 改为 `StreamProvider` 实时订阅 |
 | 阅读器视口高度未扣 SafeArea | 内容盒偏大 | 分页改用扣除系统栏后的尺寸 |
+| 云端同步的进度 `device_id` 为空 | 登录前进度上传后被判为"另一台设备"，同设备单调失效 | `SyncService.pushProgress` 强制使用当前登录设备 ID |
+| 同步只推不拉 | 第二台设备永远拿不到云端进度 | `syncNow` 先拉书架与每本书进度再推，报表增加 `progressPulled` |
+| 登录后不同步 | 需手动点"立即同步" | 登录成功即同步 + 启动 5 分钟周期同步；已登录冷启动先拉一次 |
+| 写书评崩溃 | 关闭对话框时触发 `_dependents.isEmpty` 框架断言 | 对话框改为独立 StatefulWidget 自持控制器；新增 widget 回归测试 |
 
 ## 3. 已知未验证 / 未完成
 
@@ -51,11 +56,24 @@
 
 | 套件 | 用例数 | 命令 |
 |---|---:|---|
-| 单元（算法 + 仓储 + 文本镜像 + 语义） | 28 | `flutter test test/unit` |
-| Widget | 6 | `flutter test test/widget` |
-| 前后端联调 | 4 | `flutter test test/integration` |
+| 单元（算法 + 仓储 + 文本镜像 + 语义） | 29 | `flutter test test/unit` |
+| Widget（含书评发布/取消） | 8 | `flutter test test/widget` |
+| 前后端联调（含进度双向同步、书评） | 6 | `flutter test test/integration` |
 | 后端 API | 5 | `node --test "backend/test/*.test.mjs"` |
-| 架构检查 | 73 文件 | `dart run tool/arch_check.dart` |
+| 架构检查 | 74 文件 | `dart run tool/arch_check.dart` |
 | 性能（分页） | 2 | `flutter test test/perf` |
-| Web 冒烟 | 7 路由 | `node tools/web_smoke/smoke.mjs` |
-| Web 文本镜像验收 | 1 | `node tools/web_smoke/mirror_acceptance.mjs` |
+| Web 冒烟 | 7 路由 0 错误 | `node tools/web_smoke/smoke.mjs` |
+| Web 文本镜像验收 | 1（1132 字符可选中可查找） | `node tools/web_smoke/mirror_acceptance.mjs` |
+
+## 5. 最近一次全量回归（2026-12-03）
+
+| 检查 | 结果 |
+|---|---|
+| `flutter analyze` | 0 issues |
+| `flutter test test/unit test/widget` | 39 passed |
+| `flutter test test/integration` | 6 passed（自行拉起临时后端） |
+| `node --test backend/test/*.test.mjs` | 5 passed |
+| `dart run tool/arch_check.dart` | OK（74 files） |
+| `flutter build web --release` | 成功 |
+| `flutter build apk --debug` | 成功并安装到 AVD |
+| 模拟器实测 | 数据源=自有服务端、匿名登录、立即同步、书评发布均有后端日志与 SQLite 落库证据 |
