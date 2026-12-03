@@ -8,7 +8,7 @@ import '../../domain/models/library.dart';
 import '../../widgets/book_cover.dart';
 import '../../widgets/state_views.dart';
 
-/// 书架：书籍 / 历史 两个子 tab，支持置顶与删除。
+/// 书架：书籍 / 收藏 / 最近阅读 三个子 tab，支持置顶、星标与删除。
 class ShelfScreen extends ConsumerStatefulWidget {
   const ShelfScreen({super.key});
 
@@ -45,15 +45,24 @@ class _ShelfScreenState extends ConsumerState<ShelfScreen> {
                   onTap: () => setState(() => _tab = 0),
                 ),
                 _TabButton(
-                  label: '最近阅读',
+                  label: '收藏',
                   selected: _tab == 1,
                   onTap: () => setState(() => _tab = 1),
+                ),
+                _TabButton(
+                  label: '最近阅读',
+                  selected: _tab == 2,
+                  onTap: () => setState(() => _tab = 2),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: _tab == 0 ? const _ShelfGrid() : const _RecentList(),
+            child: switch (_tab) {
+              0 => const _ShelfGrid(),
+              1 => const _ShelfGrid(onlyFavorites: true),
+              _ => const _RecentList(),
+            },
           ),
         ],
       ),
@@ -103,7 +112,9 @@ class _TabButton extends StatelessWidget {
 }
 
 class _ShelfGrid extends ConsumerWidget {
-  const _ShelfGrid();
+  const _ShelfGrid({this.onlyFavorites = false});
+
+  final bool onlyFavorites;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -114,13 +125,18 @@ class _ShelfGrid extends ConsumerWidget {
         error: e,
         onRetry: () => ref.invalidate(shelfStreamProvider),
       ),
-      data: (items) {
+      data: (allItems) {
+        final items = onlyFavorites
+            ? allItems.where((i) => i.isAsterisked).toList()
+            : allItems;
         if (items.isEmpty) {
           return EmptyView(
-            message: '书架还是空的',
-            icon: Icons.bookmarks_outlined,
-            actionLabel: '去书城逛逛',
-            onAction: () => context.go('/home'),
+            message: onlyFavorites
+                ? '还没有收藏的书籍，长按书架封面可加星标'
+                : '书架还是空的',
+            icon: onlyFavorites ? Icons.star_border : Icons.bookmarks_outlined,
+            actionLabel: onlyFavorites ? null : '去书城逛逛',
+            onAction: onlyFavorites ? null : () => context.go('/home'),
           );
         }
         return GridView.builder(

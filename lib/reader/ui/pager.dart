@@ -127,9 +127,10 @@ class _ReaderPagerState extends State<ReaderPager>
     final handler = widget.onLongPressLine;
     if (handler == null) return;
     // 命中检测：按行 top 与 pitch 判断落在哪一行。
+    // 手势坐标是逻辑像素（dp），分页数据是物理像素（px），需换算。
     final page = widget.paginated.pages[widget.pageIndex];
     final spec = widget.paginated.spec;
-    final y = local.dy;
+    final y = local.dy * spec.density;
     for (var i = 0; i < page.lines.length; i++) {
       final top = page.topOf(i);
       if (y >= top && y < top + spec.linePitchPx) {
@@ -156,8 +157,21 @@ class _ReaderPagerState extends State<ReaderPager>
     final pageCount = widget.paginated.pageCount;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final viewSize = Size(constraints.maxWidth, constraints.maxHeight);
-        return GestureDetector(
+        // 视口尺寸必须与分页时使用的尺寸完全一致，否则页尾会溢出。
+        final spec = widget.paginated.spec;
+        // 宽度也按内容盒换算，避免父级（整屏）宽度导致画布尺寸不一致。
+        final contentHeightDp = spec.contentHeightPx / spec.density;
+        final contentWidthDp = spec.viewportWidthPx / spec.density;
+        final viewSize = Size(
+          contentWidthDp,
+          contentHeightDp,
+        );
+        return Align(
+          alignment: Alignment.topLeft,
+          child: SizedBox(
+            width: viewSize.width,
+            height: viewSize.height,
+            child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: (details) => _onTapUp(details, viewSize),
           onLongPressStart: (details) =>
@@ -190,7 +204,9 @@ class _ReaderPagerState extends State<ReaderPager>
                 size: size,
                 viewSize: viewSize,
               );
-            },
+                },
+              ),
+            ),
           ),
         );
       },
@@ -213,19 +229,23 @@ class _ReaderPagerState extends State<ReaderPager>
     Widget pageWidget(int index) {
       if (index < 0 || index >= pageCount) return const SizedBox.shrink();
       final page = widget.paginated.pages[index];
+      final spec = widget.paginated.spec;
       return RepaintBoundary(
         child: Semantics(
           container: true,
           label: '第 ${index + 1} 页',
           value: pageSemanticsText(widget.paginated, page),
-          child: CustomPaint(
-            painter: ReaderPagePainter(
-              paginated: widget.paginated,
-              page: page,
-              palette: widget.palette,
-              highlights: widget.highlights,
+          child: SizedBox(
+            width: spec.viewportWidthPx / spec.density,
+            height: spec.contentHeightPx / spec.density,
+            child: CustomPaint(
+              painter: ReaderPagePainter(
+                paginated: widget.paginated,
+                page: page,
+                palette: widget.palette,
+                highlights: widget.highlights,
+              ),
             ),
-            size: Size.infinite,
           ),
         ),
       );

@@ -17,7 +17,9 @@ import 'panels/comments_sheet.dart';
 import '../../reader/ui/panels/reader_menu.dart';
 import '../../reader/ui/panels/settings_sheet.dart';
 import '../../reader/ui/selection/selection_overlay.dart';
+import '../../platform/text_mirror/text_mirror.dart';
 import '../../reader/ui/pager.dart';
+import '../../reader/ui/text_mirror.dart';
 import 'reader_controller.dart';
 
 /// 阅读器主页面。
@@ -41,6 +43,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
     with WidgetsBindingObserver {
   late final ReaderController _controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
+  final String? mirrorViewType = registerTextMirrorView();
 
   @override
   void initState() {
@@ -114,7 +117,6 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
 
   @override
   Widget build(BuildContext context) {
-    _controller.updateMedia(MediaQuery.of(context));
     final settings = ref.watch(readerSettingsProvider);
     final palette = ReaderThemes.palette(settings.themeId);
     final catalog = _controller.catalog;
@@ -130,12 +132,23 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
         key: _scaffoldKey,
         backgroundColor: palette.background,
         body: SafeArea(
-          child: _buildBody(
-            settings: settings,
-            palette: palette,
-            catalog: catalog,
-            paginated: paginated,
-            highlights: highlights,
+          // 用 LayoutBuilder 拿到「扣除系统栏后」的真实可用尺寸，
+          // 分页与绘制共用同一份几何，避免内容盒与画布不一致。
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              _controller.updateViewport(
+                widthDp: constraints.maxWidth,
+                heightDp: constraints.maxHeight,
+                devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
+              );
+              return _buildBody(
+                settings: settings,
+                palette: palette,
+                catalog: catalog,
+                paginated: paginated,
+                highlights: highlights,
+              );
+            },
           ),
         ),
       ),
@@ -182,15 +195,40 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen>
               onBack: () => Navigator.of(context).maybePop(),
             ),
             Expanded(
-              child: ReaderPager(
-                paginated: paginated,
-                pageIndex: _controller.pageIndex,
-                palette: palette,
-                settings: settings,
-                highlights: highlights,
-                onTurn: _handleTurn,
-                onLongPressLine: (blockIndex, text, position) =>
-                    _controller.selectLine(blockIndex, text, position),
+              // 正文区域与排版内容盒等高（不含页脚），页脚单独占位，
+              // 避免大字号时最后一行被页脚遮挡。
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ReaderPager(
+                      paginated: paginated,
+                      pageIndex: _controller.pageIndex,
+                      palette: palette,
+                      settings: settings,
+                      highlights: highlights,
+                      onTurn: _handleTurn,
+                      onLongPressLine: (blockIndex, text, position) =>
+                          _controller.selectLine(blockIndex, text, position),
+                    ),
+                  ),
+                  // Web：整章 DOM 文本镜像（Ctrl+F/选择/复制/读屏）。
+                  // 视觉透明、不拦截手势；非 Web 平台返回 null。
+                  if (mirrorViewType != null)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: Opacity(
+                          opacity: 0.01,
+                          child: buildTextMirrorView(
+                            viewType: mirrorViewType,
+                            text: chapterMirrorText(paginated),
+                            fontSize: settings.fontSizeDp.toDouble(),
+                            lineHeight: 1.6,
+                            color: palette.text,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
             _ReaderFooter(

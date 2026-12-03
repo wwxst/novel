@@ -205,7 +205,13 @@ void main() {
   group('SearchRepository', () {
     test('历史去重、上限 20', () async {
       final api = MockApi(assetLoader: assetLoader);
-      final repo = SearchRepository(api, db);
+      // 注入递增时钟：连续写入可能落在同一毫秒，排序会不稳定。
+      var tick = 0;
+      final repo = SearchRepository(
+        api,
+        db,
+        clock: () => DateTime.fromMillisecondsSinceEpoch(1000 + tick++),
+      );
       for (var i = 0; i < 25; i++) {
         await repo.saveKeyword('词$i');
       }

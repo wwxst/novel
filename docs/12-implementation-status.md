@@ -24,25 +24,38 @@
 | 架构门禁 | 完成 | `dart run tool/arch_check.dart` |
 | Web 冒烟 | 完成 | `node tools/web_smoke/smoke.mjs`（7 路由 0 错误） |
 
-## 2. 已知未验证 / 未完成
+## 2. 本轮修复（Android 模拟器实测发现）
+
+| 缺陷 | 现象 | 修复 |
+|---|---|---|
+| 阅读器字号被 DPR 放大 | 正文显示为 2.625 倍 | `page_painter` 按 density 缩放画布 |
+| 长按坐标错位 | 划线命中错行 | 手势坐标 dp→px 换算 |
+| 分页视口与绘制区域不一致 | 最后一行被页脚遮挡 | `LayoutBuilder` 实测可用尺寸并统一传入分页 |
+| 详情页进度不刷新 | 显示「读到 第1章」 | `progressProvider` 改为 `StreamProvider` 实时订阅 |
+| 阅读器视口高度未扣 SafeArea | 内容盒偏大 | 分页改用扣除系统栏后的尺寸 |
+
+## 3. 已知未验证 / 未完成
 
 | 项 | 状态 | 原因 |
 |---|---|---|
-| Android 真机/模拟器运行 | unverified | 本机无 emulator、无连接设备 |
+| Android 真机/模拟器运行 | **PASS（模拟器）** | Android 15 (API 35) x86_64 AVD，截图见 `docs/evidence/android/`；未在物理真机验证 |
 | iOS 构建与运行 | unverified | 无 macOS/Xcode |
 | Android release 签名 | 未做 | 需用户提供密钥 |
-| Web DOM 文本镜像（Ctrl+F/读屏） | 未实现 | Canvas 正文；列为下一阶段 P1 |
+| Web DOM 文本镜像（Ctrl+F/选择/复制） | **已实现** | `lib/platform/text_mirror/`；`tools/web_smoke/mirror_acceptance.mjs` 验证 1132 字符可选中可查找；逐行坐标对齐未做 |
 | 段落级精确划线（跨行/跨段） | 部分实现 | 当前按整行选择，跨行选择待补 |
 | TTS 真机音色/后台播放 | unverified | 依赖系统 TTS 引擎 |
 | 消息推送 | 未实现 | 需推送服务，UI 明确说明 |
 | 多用户/权限/未成年模式 | 未实现 | 范围外或需单独立项 |
 
-## 3. 测试基线
+## 4. 测试基线
 
 | 套件 | 用例数 | 命令 |
 |---|---:|---|
-| 单元（算法 + 仓储） | 23 | `flutter test test/unit` |
+| 单元（算法 + 仓储 + 文本镜像 + 语义） | 28 | `flutter test test/unit` |
 | Widget | 6 | `flutter test test/widget` |
 | 前后端联调 | 4 | `flutter test test/integration` |
 | 后端 API | 5 | `node --test "backend/test/*.test.mjs"` |
-| 架构检查 | 68 文件 | `dart run tool/arch_check.dart` |
+| 架构检查 | 73 文件 | `dart run tool/arch_check.dart` |
+| 性能（分页） | 2 | `flutter test test/perf` |
+| Web 冒烟 | 7 路由 | `node tools/web_smoke/smoke.mjs` |
+| Web 文本镜像验收 | 1 | `node tools/web_smoke/mirror_acceptance.mjs` |

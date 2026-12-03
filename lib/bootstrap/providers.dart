@@ -118,9 +118,9 @@ final historyStreamProvider = StreamProvider<List<ReadingHistory>>(
   (ref) => ref.read(appGraphProvider).shelf.watchHistory(),
 );
 
-/// 阅读进度。
-final progressProvider = FutureProvider.family<ReadingProgress?, String>(
-  (ref, bookId) => ref.read(appGraphProvider).progress.load(bookId),
+/// 阅读进度（实时：阅读器落库后详情页立即刷新）。
+final progressProvider = StreamProvider.family<ReadingProgress?, String>(
+  (ref, bookId) => ref.read(appGraphProvider).progress.watch(bookId),
 );
 
 /// 搜索热词。

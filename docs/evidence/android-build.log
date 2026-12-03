@@ -198,4 +198,219 @@ If you are a plugin author, please migrate your plugin to Built-in Kotlin using 
 > Task :wakelock_plus:javaPreCompileDebug UP-TO-DATE
 > Task :wakelock_plus:compileDebugJavaWithJavac NO-SOURCE
 > Task :wakelock_plus:bundleLibCompileToJarDebug UP-TO-DATE
-> Task :app:compileDebugKotlin
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac
+> Task :app:compileFlutterBuildDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :flutter_tts:generateDebugAssets UP-TO-DATE
+> Task :flutter_tts:mergeDebugAssets UP-TO-DATE
+> Task :jni:generateDebugAssets UP-TO-DATE
+> Task :jni:mergeDebugAssets UP-TO-DATE
+> Task :jni_flutter:generateDebugAssets UP-TO-DATE
+> Task :jni_flutter:mergeDebugAssets UP-TO-DATE
+> Task :package_info_plus:generateDebugAssets UP-TO-DATE
+> Task :package_info_plus:mergeDebugAssets UP-TO-DATE
+> Task :shared_preferences_android:generateDebugAssets UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugAssets UP-TO-DATE
+> Task :wakelock_plus:generateDebugAssets UP-TO-DATE
+> Task :wakelock_plus:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:copyFlutterAssetsDebug
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:processDebugJavaRes NO-SOURCE
+> Task :flutter_tts:processDebugJavaRes UP-TO-DATE
+> Task :jni:processDebugJavaRes NO-SOURCE
+> Task :jni_flutter:processDebugJavaRes NO-SOURCE
+> Task :package_info_plus:processDebugJavaRes UP-TO-DATE
+> Task :shared_preferences_android:processDebugJavaRes UP-TO-DATE
+> Task :wakelock_plus:processDebugJavaRes UP-TO-DATE
+> Task :app:compressDebugAssets
+> Task :app:mergeDebugJavaResource
+> Task :app:desugarDebugFileDependencies
+> Task :flutter_tts:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses
+> Task :jni_flutter:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :shared_preferences_android:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :jni:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :wakelock_plus:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :package_info_plus:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:mergeLibDexDebug
+> Task :flutter_tts:writeDebugAarMetadata UP-TO-DATE
+> Task :jni:writeDebugAarMetadata UP-TO-DATE
+> Task :jni_flutter:writeDebugAarMetadata UP-TO-DATE
+> Task :package_info_plus:writeDebugAarMetadata UP-TO-DATE
+> Task :shared_preferences_android:writeDebugAarMetadata UP-TO-DATE
+> Task :wakelock_plus:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeExtDexDebug
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :flutter_tts:extractDeepLinksDebug UP-TO-DATE
+> Task :flutter_tts:processDebugManifest UP-TO-DATE
+> Task :jni:extractDeepLinksDebug UP-TO-DATE
+> Task :jni:processDebugManifest UP-TO-DATE
+> Task :jni_flutter:extractDeepLinksDebug UP-TO-DATE
+> Task :jni_flutter:processDebugManifest UP-TO-DATE
+> Task :package_info_plus:extractDeepLinksDebug UP-TO-DATE
+> Task :package_info_plus:processDebugManifest UP-TO-DATE
+> Task :shared_preferences_android:extractDeepLinksDebug UP-TO-DATE
+> Task :shared_preferences_android:processDebugManifest UP-TO-DATE
+> Task :wakelock_plus:extractDeepLinksDebug UP-TO-DATE
+> Task :wakelock_plus:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:outputDebugAppLinkSettings
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :flutter_tts:mapDebugSourceSetPaths UP-TO-DATE
+> Task :flutter_tts:compileDebugLibraryResources UP-TO-DATE
+> Task :jni:mapDebugSourceSetPaths UP-TO-DATE
+> Task :jni:compileDebugLibraryResources UP-TO-DATE
+> Task :jni_flutter:mapDebugSourceSetPaths UP-TO-DATE
+> Task :jni_flutter:compileDebugLibraryResources UP-TO-DATE
+> Task :package_info_plus:mapDebugSourceSetPaths UP-TO-DATE
+> Task :package_info_plus:compileDebugLibraryResources UP-TO-DATE
+> Task :shared_preferences_android:mapDebugSourceSetPaths UP-TO-DATE
+> Task :shared_preferences_android:compileDebugLibraryResources UP-TO-DATE
+> Task :wakelock_plus:mapDebugSourceSetPaths UP-TO-DATE
+> Task :wakelock_plus:compileDebugLibraryResources UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :app:configureCMakeDebug[arm64-v8a]
+> Task :app:buildCMakeDebug[arm64-v8a]
+> Task :app:processDebugResources
+> Task :app:configureCMakeDebug[armeabi-v7a]
+> Task :app:dexBuilderDebug
+> Task :app:buildCMakeDebug[armeabi-v7a]
+> Task :app:mergeProjectDexDebug
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:copyJniLibsflutterBuildDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :flutter_tts:mergeDebugJniLibFolders UP-TO-DATE
+> Task :flutter_tts:mergeDebugNativeLibs NO-SOURCE
+> Task :flutter_tts:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :jni:preProfileBuild UP-TO-DATE
+> Task :jni:configureCMakeDebug[arm64-v8a]
+> Task :jni:buildCMakeDebug[arm64-v8a]
+> Task :jni:configureCMakeDebug[armeabi-v7a]
+> Task :jni:buildCMakeDebug[armeabi-v7a]
+> Task :jni:configureCMakeDebug[x86]
+> Task :jni:buildCMakeDebug[x86]
+> Task :jni:configureCMakeDebug[x86_64]
+> Task :jni:buildCMakeDebug[x86_64]
+> Task :jni:mergeDebugJniLibFolders UP-TO-DATE
+> Task :jni:mergeDebugNativeLibs UP-TO-DATE
+> Task :jni:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :jni_flutter:mergeDebugJniLibFolders UP-TO-DATE
+> Task :jni_flutter:mergeDebugNativeLibs NO-SOURCE
+> Task :jni_flutter:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :package_info_plus:mergeDebugJniLibFolders UP-TO-DATE
+> Task :package_info_plus:mergeDebugNativeLibs NO-SOURCE
+> Task :package_info_plus:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugJniLibFolders UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugNativeLibs NO-SOURCE
+> Task :shared_preferences_android:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :wakelock_plus:mergeDebugJniLibFolders UP-TO-DATE
+> Task :wakelock_plus:mergeDebugNativeLibs NO-SOURCE
+> Task :wakelock_plus:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :flutter_tts:checkDebugAarMetadata UP-TO-DATE
+> Task :flutter_tts:stripDebugDebugSymbols NO-SOURCE
+> Task :flutter_tts:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :flutter_tts:extractDebugAnnotations UP-TO-DATE
+> Task :flutter_tts:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :flutter_tts:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :flutter_tts:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :flutter_tts:prepareDebugArtProfile UP-TO-DATE
+> Task :flutter_tts:prepareLintJarForPublish UP-TO-DATE
+> Task :flutter_tts:mergeDebugJavaResource UP-TO-DATE
+> Task :flutter_tts:syncDebugLibJars UP-TO-DATE
+> Task :flutter_tts:bundleDebugAar UP-TO-DATE
+> Task :flutter_tts:assembleDebug UP-TO-DATE
+> Task :jni:checkDebugAarMetadata UP-TO-DATE
+> Task :jni:stripDebugDebugSymbols UP-TO-DATE
+> Task :jni:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :jni:extractDebugAnnotations UP-TO-DATE
+> Task :jni:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :jni:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :jni:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :jni:prepareDebugArtProfile UP-TO-DATE
+> Task :jni:prepareLintJarForPublish UP-TO-DATE
+> Task :jni:mergeDebugJavaResource UP-TO-DATE
+> Task :jni:syncDebugLibJars UP-TO-DATE
+> Task :jni:bundleDebugAar UP-TO-DATE
+> Task :jni:assembleDebug UP-TO-DATE
+> Task :jni_flutter:checkDebugAarMetadata UP-TO-DATE
+> Task :jni_flutter:stripDebugDebugSymbols NO-SOURCE
+> Task :jni_flutter:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :jni_flutter:extractDebugAnnotations UP-TO-DATE
+> Task :jni_flutter:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :jni_flutter:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :jni_flutter:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :jni_flutter:prepareDebugArtProfile UP-TO-DATE
+> Task :jni_flutter:prepareLintJarForPublish UP-TO-DATE
+> Task :jni_flutter:mergeDebugJavaResource UP-TO-DATE
+> Task :jni_flutter:syncDebugLibJars UP-TO-DATE
+> Task :jni_flutter:bundleDebugAar UP-TO-DATE
+> Task :jni_flutter:assembleDebug UP-TO-DATE
+> Task :package_info_plus:checkDebugAarMetadata UP-TO-DATE
+> Task :package_info_plus:stripDebugDebugSymbols NO-SOURCE
+> Task :package_info_plus:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :package_info_plus:extractDebugAnnotations UP-TO-DATE
+> Task :package_info_plus:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :package_info_plus:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :package_info_plus:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :package_info_plus:prepareDebugArtProfile UP-TO-DATE
+> Task :package_info_plus:prepareLintJarForPublish UP-TO-DATE
+> Task :package_info_plus:mergeDebugJavaResource UP-TO-DATE
+> Task :package_info_plus:syncDebugLibJars UP-TO-DATE
+> Task :package_info_plus:bundleDebugAar UP-TO-DATE
+> Task :package_info_plus:assembleDebug UP-TO-DATE
+> Task :shared_preferences_android:checkDebugAarMetadata UP-TO-DATE
+> Task :shared_preferences_android:stripDebugDebugSymbols NO-SOURCE
+> Task :shared_preferences_android:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :shared_preferences_android:extractDebugAnnotations UP-TO-DATE
+> Task :shared_preferences_android:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :shared_preferences_android:prepareDebugArtProfile UP-TO-DATE
+> Task :shared_preferences_android:prepareLintJarForPublish UP-TO-DATE
+> Task :shared_preferences_android:mergeDebugJavaResource UP-TO-DATE
+> Task :shared_preferences_android:syncDebugLibJars UP-TO-DATE
+> Task :shared_preferences_android:bundleDebugAar UP-TO-DATE
+> Task :shared_preferences_android:assembleDebug UP-TO-DATE
+> Task :wakelock_plus:checkDebugAarMetadata UP-TO-DATE
+> Task :wakelock_plus:stripDebugDebugSymbols NO-SOURCE
+> Task :wakelock_plus:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :wakelock_plus:extractDebugAnnotations UP-TO-DATE
+> Task :wakelock_plus:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :wakelock_plus:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :wakelock_plus:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :wakelock_plus:prepareDebugArtProfile UP-TO-DATE
+> Task :wakelock_plus:prepareLintJarForPublish UP-TO-DATE
+> Task :wakelock_plus:mergeDebugJavaResource UP-TO-DATE
+> Task :wakelock_plus:syncDebugLibJars UP-TO-DATE
+> Task :wakelock_plus:bundleDebugAar UP-TO-DATE
+> Task :wakelock_plus:assembleDebug UP-TO-DATE
+> Task :app:stripDebugDebugSymbols
+> Task :app:packageDebug
+> Task :app:copyFlutterApksDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+[Incubating] Problems report is available at: file:///D:/Develop/Projects/novel/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 12m 46s
+234 actionable tasks: 48 executed, 186 up-to-date

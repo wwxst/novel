@@ -66,6 +66,11 @@ void main() {
     await pumpApp(tester, const ShelfScreen());
     await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.text('书架还是空的'), findsOneWidget);
+
+    // 收藏子 tab：空态文案与入口。
+    await tester.tap(find.text('收藏'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('还没有收藏的书籍'), findsOneWidget);
   });
 
   testWidgets('详情页显示开始阅读按钮', (tester) async {

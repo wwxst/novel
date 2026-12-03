@@ -31,8 +31,26 @@ class ReaderPagePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // 排版规格全部以物理像素（px）表示，而 Canvas 坐标是逻辑像素（dp）。
+    // 这里不依赖外部传入的 size：直接按内容盒尺寸绘制并裁剪，
+    // 保证「分页内容盒」与「实际绘制区域」始终一致。
+    final contentSizeDp = Size(
+      spec.viewportWidthPx / spec.density,
+      spec.contentHeightPx / spec.density,
+    );
+    canvas.save();
+    canvas.clipRect(Offset.zero & contentSizeDp);
+    final scale = 1 / spec.density;
+    canvas.scale(scale);
+    _paintScaled(canvas, contentSizeDp / scale);
+    canvas.restore();
+  }
+
+  void _paintScaled(Canvas canvas, Size size) {
     final marginLeft = spec.marginPx.toDouble();
     final contentTop = 0.0;
+
+
 
     if (page.isImagePage) {
       _paintImagePlaceholder(canvas, size, contentTop);

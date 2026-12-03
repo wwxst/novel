@@ -195,17 +195,19 @@ class ReaderController extends ChangeNotifier {
     ChapterContent content,
     ReaderSettings settings,
   ) async {
-    final media = _lastMediaQuery;
-    final size = media?.size ?? const Size(411.43, 914.29);
-    final dpr = media?.devicePixelRatio ?? 2.625;
+    final widthDp = _viewportWidthDp ?? 411.43;
+    final heightDp = _viewportHeightDp ?? 914.29;
+    final dpr = _devicePixelRatio ?? 2.625;
     final spec = ReaderLayoutSpec(
       fontSizeDp: settings.fontSizeDp,
       fontFamilyKey: settings.fontName,
       lineSpacingMode: settings.lineSpacingMode,
       pageMarginMode: settings.pageMarginMode,
-      viewportWidthPx: (size.width * dpr).round(),
-      viewportHeightPx: (size.height * dpr).round(),
+      viewportWidthPx: (widthDp * dpr).round(),
+      viewportHeightPx: (heightDp * dpr).round(),
       density: dpr,
+      // 分页内容盒 = 可用高度 − 顶栏 − 页脚。顶栏与页脚是 Flutter 布局的一部分，
+      // 不包含在 SafeArea 之外的系统栏里，必须显式扣除。
       topInsetPx: ReaderTypography.topInsetPx(dpr),
       bottomInsetPx: ReaderTypography.bottomInsetPx(dpr),
       justify: settings.justify,
@@ -222,14 +224,23 @@ class ReaderController extends ChangeNotifier {
     return paginator.paginate(content, spec);
   }
 
-  MediaQueryData? _lastMediaQuery;
+  double? _viewportWidthDp;
+  double? _viewportHeightDp;
+  double? _devicePixelRatio;
 
-  /// 由 UI 在 build 时注入，避免控制器依赖 BuildContext。
-  void updateMedia(MediaQueryData media) {
-    final changed = _lastMediaQuery == null ||
-        _lastMediaQuery!.size != media.size ||
-        _lastMediaQuery!.devicePixelRatio != media.devicePixelRatio;
-    _lastMediaQuery = media;
+  /// 由 UI 在 build 时注入真实可用尺寸（已扣除系统栏），避免控制器依赖 BuildContext。
+  void updateViewport({
+    required double widthDp,
+    required double heightDp,
+    required double devicePixelRatio,
+  }) {
+    if (widthDp <= 0 || heightDp <= 0) return;
+    final changed = _viewportWidthDp != widthDp ||
+        _viewportHeightDp != heightDp ||
+        _devicePixelRatio != devicePixelRatio;
+    _viewportWidthDp = widthDp;
+    _viewportHeightDp = heightDp;
+    _devicePixelRatio = devicePixelRatio;
     if (changed && paginated != null) {
       repaginate();
     }
