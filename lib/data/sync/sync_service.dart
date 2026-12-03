@@ -146,10 +146,14 @@ class SyncService {
   }
 
   /// 上传进度。
+  ///
+  /// `device_id` 必须使用当前登录设备：本地进度可能是在登录前生成的
+  /// （`deviceId == ''`），若被 payload 覆盖，服务端的「同设备单调不回退」
+  /// 判定会失效。
   Future<void> pushProgress(ReadingProgress progress) async {
     await _request('PUT', '/api/v1/progress/${progress.bookId}', {
-      'device_id': _deviceId,
       ...progress.toJson(),
+      'device_id': _deviceId,
     });
   }
 
@@ -158,21 +162,40 @@ class SyncService {
     final raw = await _request('GET', '/api/v1/progress/$bookId');
     if (raw == null) return null;
     final remote = ReadingProgress.fromJson(raw as Map<String, dynamic>);
-    final local = await progressRepository.load(bookId);
-    if (local == null ||
-        remote.msTimestamp > local.msTimestamp ||
-        remote.deviceId == _deviceId) {
-      await progressRepository.saveNow(remote);
-      return remote;
-    }
-    return local;
+    final merged = await _mergeRemote(remote);
+    return merged.progress;
   }
 
-  /// 双向同步：先拉后推。
+  /// 合并远端进度到本地。
+  Future<({ReadingProgress? progress, bool pulled})> _mergeRemote(
+    ReadingProgress remote,
+  ) async {
+    final local = await progressRepository.load(remote.bookId);
+    final sameDevice = remote.deviceId == _deviceId;
+    final accept = local == null ||
+        (sameDevice
+            ? remote.msTimestamp >= local.msTimestamp
+            : remote.msTimestamp > local.msTimestamp);
+    if (accept) {
+      await progressRepository.saveNow(remote);
+      return (progress: remote, pulled: true);
+    }
+    return (progress: local, pulled: false);
+  }
+
+  /// 双向同步：先拉（书架 + 每本书进度）再推。
   Future<SyncReport> syncNow() async {
     final shelfMerged = await pullShelf();
-    await pushShelf();
     final shelf = await shelfRepository.shelf();
+    var progressPulled = 0;
+    for (final item in shelf) {
+      final raw = await _request('GET', '/api/v1/progress/${item.bookId}');
+      if (raw == null) continue;
+      final remote = ReadingProgress.fromJson(raw as Map<String, dynamic>);
+      final merged = await _mergeRemote(remote);
+      if (merged.pulled) progressPulled++;
+    }
+    await pushShelf();
     var progressPushed = 0;
     for (final item in shelf) {
       final progress = await progressRepository.load(item.bookId);
@@ -181,7 +204,11 @@ class SyncService {
         progressPushed++;
       }
     }
-    return SyncReport(shelfMerged: shelfMerged, progressPushed: progressPushed);
+    return SyncReport(
+      shelfMerged: shelfMerged,
+      progressPulled: progressPulled,
+      progressPushed: progressPushed,
+    );
   }
 
   /// 周期同步（默认 5 分钟）。
@@ -204,7 +231,12 @@ class SyncService {
 }
 
 class SyncReport {
-  const SyncReport({required this.shelfMerged, required this.progressPushed});
+  const SyncReport({
+    required this.shelfMerged,
+    required this.progressPulled,
+    required this.progressPushed,
+  });
   final int shelfMerged;
+  final int progressPulled;
   final int progressPushed;
 }

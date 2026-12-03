@@ -8,6 +8,7 @@ import 'package:novel/data/sync/sync_service.dart';
 import 'package:novel/data/repositories/progress_repository.dart';
 import 'package:novel/data/repositories/shelf_repository.dart';
 import 'package:novel/data/db/app_database.dart';
+import 'package:novel/domain/errors.dart';
 import 'package:novel/domain/models/book.dart';
 import 'package:sembast/sembast_memory.dart';
 
@@ -19,6 +20,7 @@ void main() {
   late Process server;
   late String baseUrl;
   late Directory dataDir;
+  final serverLog = <String>[];
   const port = 8796;
 
   setUpAll(() async {
@@ -31,6 +33,13 @@ void main() {
         'DATA_DIR': dataDir.path,
       },
     );
+    // 必须持续排空子进程输出，否则管道写满后服务端会阻塞。
+    server.stdout
+        .transform(utf8.decoder)
+        .listen((s) => serverLog.add('[out] $s'));
+    server.stderr
+        .transform(utf8.decoder)
+        .listen((s) => serverLog.add('[err] $s'));
     baseUrl = 'http://127.0.0.1:$port';
     // 等待服务就绪
     var ready = false;
@@ -165,6 +174,127 @@ void main() {
 
     await db.close();
     await db2.close();
+  });
+
+  test('进度同步：登录前生成的进度按当前设备上传，并可双向同步', () async {
+    final db = await AppDatabase.open(
+      factory: databaseFactoryMemory,
+      path: 'sync-device.db',
+    );
+    final shelf = ShelfRepository(db);
+    final progress = ProgressRepository(db);
+    final api = RemoteApi(baseUrl: baseUrl);
+    final book = (await api.getBookList(FeedKind.recommend)).first;
+
+    final sync = SyncService(
+      baseUrl: baseUrl,
+      db: db,
+      progressRepository: progress,
+      shelfRepository: shelf,
+    );
+    final session = await sync.loginAnonymous('设备A2');
+    await shelf.add(book);
+    await sync.pushShelf();
+
+    // 登录前生成的进度 deviceId 为空；上传时必须归属当前登录设备。
+    await progress.saveNow(
+      progress.newProgress(
+        bookId: book.bookId,
+        chapterId: 'c1',
+        chapterIndex: 0,
+        fingerprint: 'fp',
+      ),
+    );
+    await sync.pushProgress((await progress.load(book.bookId))!);
+
+    final raw = await http.get(
+      Uri.parse('$baseUrl/api/v1/progress/${book.bookId}'),
+      headers: {'Authorization': 'Bearer ${session.token}'},
+    );
+    final stored = jsonDecode(raw.body) as Map<String, dynamic>;
+    expect(stored['device_id'], session.deviceId);
+
+    // 同设备重复上传更旧的进度：服务端拒绝回退。
+    final current = (await progress.load(book.bookId))!;
+    await sync.pushProgress(
+      current.copyWith(pageIndex: 5, msTimestamp: current.msTimestamp - 1000),
+    );
+    final afterStale = jsonDecode(
+      (await http.get(
+        Uri.parse('$baseUrl/api/v1/progress/${book.bookId}'),
+        headers: {'Authorization': 'Bearer ${session.token}'},
+      ))
+          .body,
+    ) as Map<String, dynamic>;
+    expect(afterStale['page_index'], 0, reason: '同设备更旧的时间戳不得覆盖');
+
+    // 另一台设备拉到这条进度。
+    final db2 = await AppDatabase.open(
+      factory: databaseFactoryMemory,
+      path: 'sync-device2.db',
+    );
+    final sync2 = SyncService(
+      baseUrl: baseUrl,
+      db: db2,
+      progressRepository: ProgressRepository(db2),
+      shelfRepository: ShelfRepository(db2),
+    );
+    sync2.configure(token: session.token, deviceId: 'dev_other2');
+    final report = await sync2.syncNow();
+    expect(report.shelfMerged, 1);
+    expect(report.progressPulled, 1);
+    expect(
+      (await ProgressRepository(db2).load(book.bookId))?.deviceId,
+      session.deviceId,
+    );
+
+    await db.close();
+    await db2.close();
+  });
+
+  test('书评：登录后发布 → 列表可见 → 点赞计数', () async {
+    final db = await AppDatabase.open(
+      factory: databaseFactoryMemory,
+      path: 'reviews.db',
+    );
+    final sync = SyncService(
+      baseUrl: baseUrl,
+      db: db,
+      progressRepository: ProgressRepository(db),
+      shelfRepository: ShelfRepository(db),
+    );
+    final session = await sync.loginAnonymous('评论者');
+    final api = RemoteApi(baseUrl: baseUrl, authToken: session.token);
+    final bookId = (await api.getBookList(FeedKind.recommend)).first.bookId;
+
+    final created = await api.postReview(
+      bookId: bookId,
+      content: '测试书评：节奏很好。',
+      score: 4,
+    );
+    expect(created.content, '测试书评：节奏很好。');
+    expect(created.userName, '评论者');
+
+    final list = await api.getReviews(bookId);
+    expect(list.any((r) => r.id == created.id), isTrue);
+
+    final count = await api.likeReview(created.id);
+    expect(count, greaterThanOrEqualTo(1));
+
+    // 未登录发布 → 401 映射为 unauthorized。
+    final anon = RemoteApi(baseUrl: baseUrl);
+    await expectLater(
+      anon.postReview(bookId: bookId, content: 'x', score: 5),
+      throwsA(
+        isA<DataError>().having(
+          (e) => e.kind,
+          'kind',
+          DataErrorKind.unauthorized,
+        ),
+      ),
+    );
+
+    await db.close();
   });
 
   test('后端拒绝未授权访问', () async {

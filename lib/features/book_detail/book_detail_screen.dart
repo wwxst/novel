@@ -8,6 +8,7 @@ import '../../domain/models/book.dart';
 import '../../widgets/book_cover.dart';
 import '../../widgets/state_views.dart';
 import 'book_detail_actions.dart';
+import 'book_reviews_section.dart';
 
 /// 书籍详情页（独立页面，可深链分享）。
 class BookDetailScreen extends ConsumerWidget {
@@ -234,6 +235,8 @@ class _DetailBody extends ConsumerWidget {
             ],
           ),
         ),
+        const Divider(height: 0.5),
+        BookReviewsSection(bookId: book.bookId),
           ],
         ),
         Positioned(

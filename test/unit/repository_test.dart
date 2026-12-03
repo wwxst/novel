@@ -311,17 +311,18 @@ void main() {
 
   group('ReviewRepository', () {
     test('发布、点赞、删除', () async {
-      final repo = ReviewRepository(db);
-      final review = await repo.addReview(
+      final repo = ReviewRepository(db, MockApi(assetLoader: assetLoader));
+      final result = await repo.addReview(
         bookId: 'b1',
         userName: '读者',
         content: '好看',
         score: 5,
       );
+      expect(result.remote, isFalse, reason: 'Mock 数据源不得声称已写入服务端');
       expect((await repo.reviews('b1')).length, 1);
-      await repo.likeReview(review.id);
+      await repo.likeReview(result.review.id);
       expect((await repo.reviews('b1')).first.likeCount, 1);
-      await repo.removeReview(review.id);
+      await repo.removeReview(result.review.id);
       expect(await repo.reviews('b1'), isEmpty);
     });
   });

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../../domain/errors.dart';
 import '../../domain/models/book.dart';
 import '../../domain/models/chapter.dart';
+import '../../domain/models/library.dart';
 import 'catalog_api.dart';
 
 /// Mock 场景：normal / empty / error / slow。
@@ -160,5 +161,12 @@ class MockApi implements CatalogApi {
     _hotWordsCache =
         raw.map((e) => e.toString()).toList(growable: false);
     return _hotWordsCache!;
+  }
+
+  /// 内置演示数据不含书评：返回空列表，由仓储合并本地书评。
+  @override
+  Future<List<Review>> getReviews(String bookId) async {
+    await _delay();
+    return const [];
   }
 }

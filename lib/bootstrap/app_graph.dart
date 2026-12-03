@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/api/catalog_api.dart';
@@ -81,7 +83,7 @@ class AppGraph {
     final progress = ProgressRepository(db);
     final search = SearchRepository(api, db);
     final annotations = AnnotationRepository(db);
-    final reviews = ReviewRepository(db);
+    final reviews = ReviewRepository(db, api);
     final backup = BackupRepository(db);
     final sync = SyncService(
       baseUrl: baseUrl,
@@ -91,6 +93,17 @@ class AppGraph {
     );
     if (app.isLoggedIn && baseUrl.isNotEmpty) {
       sync.configure(token: app.authToken, deviceId: app.deviceId);
+      if (startAutoFlush) {
+        // 已登录：启动即拉一次云端状态，之后每 5 分钟自动同步。
+        unawaited(() async {
+          try {
+            await sync.syncNow();
+          } catch (_) {
+            // 启动时网络不可用不阻塞 UI；周期同步会重试。
+          }
+        }());
+        sync.startPeriodic();
+      }
     }
     if (startAutoFlush) progress.startAutoFlush();
 

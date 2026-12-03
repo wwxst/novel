@@ -514,6 +514,16 @@ route('POST', '/api/v1/reviews/:reviewId/like', async (req, res, params) => {
 const server = createServer(async (req, res) => {
   if (req.method === 'OPTIONS') return send(res, 204);
   const url = new URL(req.url, `http://localhost:${port}`);
+  // 访问日志：便于联调取证（关闭：NOVEL_LOG=0）。
+  if (process.env.NOVEL_LOG !== '0') {
+    const startedAt = Date.now();
+    res.on('finish', () => {
+      console.log(
+        `${req.method} ${url.pathname}${url.search} -> ${res.statusCode} ` +
+          `${Date.now() - startedAt}ms`,
+      );
+    });
+  }
   for (const r of routes) {
     if (r.method !== req.method) continue;
     const match = r.regex.exec(url.pathname);

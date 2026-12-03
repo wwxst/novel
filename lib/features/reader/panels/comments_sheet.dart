@@ -39,7 +39,7 @@ class _CommentsSheetState extends ConsumerState<CommentsSheet> {
     setState(() => _submitting = true);
     try {
       final app = ref.read(appSettingsProvider);
-      await ref.read(appGraphProvider).reviews.addReview(
+      final result = await ref.read(appGraphProvider).reviews.addReview(
             bookId: widget.bookId,
             userName: app.nickname,
             content: content,
@@ -48,7 +48,13 @@ class _CommentsSheetState extends ConsumerState<CommentsSheet> {
       _text.clear();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('评论已发布')),
+          SnackBar(
+            content: Text(
+              result.remote
+                  ? '评论已发布'
+                  : '评论已保存在本机（登录并配置服务端后会同步）',
+            ),
+          ),
         );
       }
     } finally {

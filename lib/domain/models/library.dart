@@ -514,6 +514,17 @@ class Review {
   final int createdAt;
   final bool isMine;
 
+  Review copyWithMine(bool value) => Review(
+        id: id,
+        bookId: bookId,
+        userName: userName,
+        content: content,
+        score: score,
+        likeCount: likeCount,
+        createdAt: createdAt,
+        isMine: value,
+      );
+
   factory Review.fromJson(Map<String, dynamic> json) => Review(
         id: json['id'] as String,
         bookId: json['book_id'] as String,

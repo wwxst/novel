@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import '../../domain/errors.dart';
 import '../../domain/models/book.dart';
 import '../../domain/models/chapter.dart';
+import '../../domain/models/library.dart';
 import 'catalog_api.dart';
 
 /// 真实后端 API 客户端（与 backend/ 的 HTTP 服务对接）。
@@ -111,5 +112,76 @@ class RemoteApi implements CatalogApi {
     return ((raw as Map<String, dynamic>)['words'] as List? ?? const [])
         .map((e) => e.toString())
         .toList(growable: false);
+  }
+
+  @override
+  Future<List<Review>> getReviews(String bookId) async {
+    final raw = await _get('/api/v1/reviews/$bookId');
+    return (raw as List)
+        .map((e) => Review.fromJson(e as Map<String, dynamic>))
+        .toList(growable: false);
+  }
+
+  /// 发布书评（需登录；未登录时后端返回 401）。
+  Future<Review> postReview({
+    required String bookId,
+    required String content,
+    required int score,
+  }) async {
+    final uri = Uri.parse('$baseUrl/api/v1/reviews/$bookId');
+    try {
+      final response = await _client
+          .post(
+            uri,
+            headers: {
+              ..._headers,
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode({'content': content, 'score': score}),
+          )
+          .timeout(const Duration(seconds: 15));
+      if (response.statusCode == 401) {
+        throw const DataError(DataErrorKind.unauthorized);
+      }
+      if (response.statusCode != 200) {
+        throw DataError(
+          DataErrorKind.server,
+          message: 'HTTP ${response.statusCode}',
+        );
+      }
+      return Review.fromJson(
+        jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>,
+      );
+    } on DataError {
+      rethrow;
+    } catch (e) {
+      throw DataError(DataErrorKind.network, message: '/reviews', cause: e);
+    }
+  }
+
+  /// 点赞（需登录）。
+  Future<int> likeReview(String reviewId) async {
+    final uri = Uri.parse('$baseUrl/api/v1/reviews/$reviewId/like');
+    try {
+      final response = await _client
+          .post(uri, headers: _headers)
+          .timeout(const Duration(seconds: 15));
+      if (response.statusCode == 401) {
+        throw const DataError(DataErrorKind.unauthorized);
+      }
+      if (response.statusCode != 200) {
+        throw DataError(
+          DataErrorKind.server,
+          message: 'HTTP ${response.statusCode}',
+        );
+      }
+      final data =
+          jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+      return (data['like_count'] as num?)?.toInt() ?? 0;
+    } on DataError {
+      rethrow;
+    } catch (e) {
+      throw DataError(DataErrorKind.network, message: '/reviews/like', cause: e);
+    }
   }
 }

@@ -47,6 +47,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             deviceId: session.deviceId,
             nickname: session.nickname,
           );
+      graph.sync.startPeriodic();
+      // 登录后立即双向同步一次；失败不回滚登录，错误留在页面。
+      try {
+        await graph.sync.syncNow();
+      } on DataError catch (e) {
+        if (mounted) setState(() => _error = '已登录，首次同步失败：${e.userMessage}');
+      }
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('登录成功，已开启云同步')),
@@ -71,7 +78,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '同步完成：合并书架 ${report.shelfMerged} 条，上传进度 ${report.progressPushed} 条',
+              '同步完成：合并书架 ${report.shelfMerged} 条，'
+              '拉取进度 ${report.progressPulled} 条，'
+              '上传进度 ${report.progressPushed} 条',
             ),
           ),
         );
